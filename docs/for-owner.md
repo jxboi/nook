@@ -13,6 +13,8 @@ Adding one item works in the app with sample data, a pretend camera and a script
 
 ## Verification gaps
 
+`add-one` passed an independent check at revision a500c0b in desktop Chromium at 390×844 and 320×568, and a design review whose one required fix (long names) was made. Known and minor: double-tapping "Something else" loses focus from the name box, and a very long word can split without a hyphen. Not tested: a physical phone and its keyboard, Safari, Firefox, or a screen reader.
+
 An independent verifier tested the first-round Sticker album mockup, not the simpler one, in desktop Chromium at 390×844 and 320×568 and passed `design-first-slice` at revision 9e68dac. Not tested: a physical phone, its on-screen keyboard, a screen reader, or a real first-time user. For the real app: keep Undo available after moving to another screen (a slow second tap on Remove can lose it in the mockup).
 
 Project agent configuration can be inspected locally. Actual cross-model dispatch, live API bills, physical phone behavior and customer usefulness are unverified. Record the actual model IDs and observed results when tested.
