@@ -92,7 +92,7 @@ test('a second finger does not take over a drag', async ({ page }) => {
   await send('touchStart', [first]);
   await send('touchStart', [first, second]);
   await send('touchMove', [first, { ...second, ...onRoom }]);
-  await send('touchEnd', [first]);
+  await send('touchMove', [first]); // leaving a finger out lifts it
   await expect(page.getByRole('heading', { name: 'Which room?' })).toBeVisible();
   await send('touchMove', [{ ...first, ...onRoom }]);
   await send('touchEnd', []);
