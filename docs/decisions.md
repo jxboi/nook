@@ -40,3 +40,8 @@
 
 - An item is saved only once it has a spot, as in the mockup. The temporary Not put away yet group on Home is gone.
 - After saving, the app shows the room the item is now in. Opening a room from Home comes with `find-item`.
+
+## 2026-12-31 — finding things
+
+- After Remove, the app stays in the room or search the item was opened from, with Undo. The mockup went Home, where the Undo bar would hide Add.
+- Items are kept in the browser's local storage for this slice. The long-term store is still open; see `docs/backend.md`.

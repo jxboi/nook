@@ -1,6 +1,6 @@
 # How it works
 
-Adding one item and putting it away are implemented with a fake reader; the rest is proposed. Keep this page in sync with the code once work starts.
+Adding, putting away, finding, moving and removing are implemented with a fake reader; live scan is proposed. Keep this page in sync with the code once work starts.
 
 ```mermaid
 flowchart TD
@@ -34,7 +34,16 @@ flowchart TD
 - Going back to the camera drops the suggestion and saves nothing. Nothing in view, or a failed reading, also returns to the camera, with a message.
 - Undo removes the item just put away and returns home. It is offered until the person leaves that room.
 - Buttons ignore taps for 0.4 seconds after a new screen appears, or when the check screen turns from a question to a name, so a double tap never acts twice.
-- Nothing survives a reload yet; that belongs to `find-item`.
+
+## Finding, moving and removing, as built
+
+- Search needs every word typed to match the start of a word in the item's name, its other known words (such as "camping") or its place. Name matches come first, then other words, then place. Case, accents and a plural "s" or "es" are ignored. Before typing, it lists everything by name.
+- Only the sample items have other known words. Things the person adds are found by name and place.
+- Results show where each thing is, which tells similar items apart. Two identical items in one spot stay two records.
+- A thing opened from a room or from search returns there, with the search still filled in and the list where it was.
+- Move asks the same room and spot questions, keeps the same record and shows the new room. Undo returns to the item in its old place. Cancel changes nothing.
+- Remove happens at once, stays on the same room or search, and offers Undo there. Undo ends when the person leaves that screen.
+- Every change is kept in this browser's own storage, on this device only, as names, drawings and places. Nothing is sent. If the browser refuses, the Undo bar says "Could not save" and Home says the change will be lost. Two open tabs do not merge: the last one to change wins.
 
 ## Example decisions
 

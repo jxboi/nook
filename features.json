@@ -43,7 +43,7 @@
       "Reload preserves records",
       "Move or remove updates search and browse consistently"
     ],
-    "status": "failing"
+    "status": "passing"
   },
   {
     "id": "live-scan-experiment",

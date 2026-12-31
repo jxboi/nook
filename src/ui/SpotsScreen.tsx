@@ -1,4 +1,4 @@
-import type { Draft } from '../add/flow';
+import type { Draft } from '../flow/flow';
 import { placesIn } from '../catalogue/home';
 import type { Home } from '../catalogue/types';
 import { Icon } from './Icon';

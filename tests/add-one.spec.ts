@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { inCupboard, kitchen, KITCHEN_AT_START, photograph, putInCupboard, settle, tap } from './steps';
+import { inCupboard, kitchenCard, photograph, putInCupboard, settle, tap } from './steps';
 
 test('opens on the home without asking for the camera', async ({ page }) => {
   await page.addInitScript(() => {
@@ -10,7 +10,7 @@ test('opens on the home without asking for the camera', async ({ page }) => {
   const outside: string[] = [];
   page.on('request', (r) => new URL(r.url()).hostname !== 'localhost' && outside.push(r.url()));
   await page.goto('/');
-  await expect(kitchen(page)).toHaveAccessibleName(KITCHEN_AT_START);
+  await expect(kitchenCard(page)).toHaveCount(3);
   await photograph(page);
   await expect(page.getByRole('heading', { name: 'Teal umbrella' })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { asked: string[] }).asked)).toEqual([]);
@@ -32,7 +32,7 @@ test('adds a recognised item once, then undoes it', async ({ page }) => {
   await expect(inCupboard(page)).toHaveText(['Teal umbrella']);
   await settle(page);
   await tap(page, 'Undo');
-  await expect(kitchen(page)).toHaveAccessibleName(KITCHEN_AT_START);
+  await expect(kitchenCard(page)).toHaveCount(3);
 });
 
 test('corrects a name', async ({ page }) => {
@@ -87,7 +87,7 @@ test('skips a suggestion and saves nothing', async ({ page }) => {
   await settle(page);
   await tap(page, 'Back to camera');
   await tap(page, 'Close camera');
-  await expect(kitchen(page)).toHaveAccessibleName(KITCHEN_AT_START);
+  await expect(kitchenCard(page)).toHaveCount(3);
 });
 
 test('keeps keyboard focus on the home screen', async ({ page }) => {
@@ -133,7 +133,7 @@ test('ignores an answer that arrives after leaving', async ({ page }) => {
   await tap(page, 'Close camera');
   await page.waitForTimeout(4200);
   await expect(page.getByRole('button', { name: 'Add', exact: true })).toBeVisible();
-  await expect(kitchen(page)).toHaveAccessibleName(KITCHEN_AT_START);
+  await expect(kitchenCard(page)).toHaveCount(3);
 });
 
 test('shows keyboard focus on the camera button', async ({ page }) => {

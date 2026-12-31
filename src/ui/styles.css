@@ -30,10 +30,33 @@ h1:focus, .note:focus { outline: none; }
 .sticker { display: block; overflow: visible; filter: url(#cut); }
 h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; overflow-wrap: anywhere; }
 h2 { font-size: 17px; font-weight: 600; }
-header { flex: none; padding: max(12px, env(safe-area-inset-top)) var(--edge) 0; }
+header { position: relative; z-index: 1; flex: none; padding: max(12px, env(safe-area-inset-top)) var(--edge) 0; }
+/* Lists slip softly under the title instead of being cut. */
+header::after { content: ''; position: absolute; inset: 100% 0 auto; height: 8px; background: linear-gradient(var(--page), transparent); pointer-events: none; }
 .round { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
 header .round { margin-left: -10px; }
 .main { min-height: 56px; border-radius: 28px; background: var(--action); color: #fff; font-weight: 600; text-align: center; }
+
+/* Find */
+.find { flex: none; display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; padding: 0 16px; border-radius: 25px; background: #fff; color: var(--soft); }
+.scroll > .find { margin-bottom: 22px; }
+.find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; color: var(--ink); }
+.find input::placeholder { color: var(--soft); opacity: 1; }
+.find:focus-within { outline: 2px solid var(--action); }
+.search-top { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; }
+.search-top .find { flex: 1; min-width: 0; width: auto; }
+.cancel { font-weight: 600; }
+.empty { padding: 16px 0; color: var(--soft); }
+.warning { margin-bottom: 22px; padding: 14px 18px; border-radius: 18px; background: #fff; }
+.list .result { display: flex; align-items: center; gap: 16px; min-height: 72px; padding-block: 8px; }
+.result .sticker { flex: none; width: 46px; height: 46px; }
+.result span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.result small { display: block; font-size: 15px; font-weight: 400; color: var(--soft); }
+
+/* Item */
+.where { margin-top: 6px; color: var(--soft); }
+/* Only as wide as its word, so a slow second tap cannot reach Undo, which then appears on the right. */
+.remove { align-self: center; margin-top: 6px; padding: 0 20px; font-weight: 600; text-align: center; color: var(--soft); }
 
 /* Home */
 header h1 { padding: 4px 0 10px; }
@@ -44,14 +67,14 @@ header h1 { padding: 4px 0 10px; }
 .pic .sticker { width: 100%; aspect-ratio: 1; }
 .pic.solo { grid-template-columns: 62%; justify-content: center; }
 .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; padding: 22px 12px 18px; border-radius: var(--card); background: #fff; }
-.thing { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; text-align: center; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.shelf li { min-width: 0; }
+.thing { width: 100%; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; text-align: center; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
 .thing span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-width: 100%; overflow: hidden; }
 .thing .sticker { width: 68px; height: 68px; }
 .is-new .sticker { animation: put .34s cubic-bezier(.2, .9, .3, 1.2); }
 .add { position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); translate: -50%; display: flex; align-items: center; gap: 8px; padding: 0 26px 0 20px; box-shadow: 0 6px 18px rgb(26 29 33 / .18); }
 
 /* Put away */
-.over { position: relative; z-index: 1; }
 .holding { display: flex; align-items: center; gap: 16px; padding: 2px 0 14px; }
 .holding h1 { flex: 1; min-width: 0; padding: 0; font-size: 26px; text-wrap: balance; }
 .held { flex: none; width: 76px; height: 76px; }
@@ -104,6 +127,8 @@ header h1 { padding: 4px 0 10px; }
   .thing .sticker { width: 60px; height: 60px; }
 }
 @media (max-height: 620px) {
+  .scroll > .find { margin-bottom: 16px; }
+  .rooms { row-gap: 14px; }
   .hero .sticker { height: min(84%, 170px); }
   .foot { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
   .foot .main { margin-top: 10px; }

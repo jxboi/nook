@@ -1,9 +1,8 @@
 import { useRef, useState, type PointerEvent } from 'react';
-import type { Draft } from '../add/flow';
-import { itemsIn } from '../catalogue/home';
+import type { Draft } from '../flow/flow';
 import type { Home } from '../catalogue/types';
 import { Icon } from './Icon';
-import { RoomPicture } from './RoomPicture';
+import { RoomCard } from './RoomCard';
 import { Sticker } from './Sticker';
 import { useFocusOnShow } from './useFocusOnShow';
 
@@ -29,7 +28,7 @@ export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
 
   return (
     <main className="screen">
-      <header className="over">
+      <header>
         <button className="round" onClick={onCancel} aria-label="Cancel">
           <Icon name="close" />
         </button>
@@ -66,10 +65,7 @@ export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
         <ul className="rooms">
           {home.rooms.map((room) => (
             <li key={room.id}>
-              <button className={drag?.over === room.id ? 'room is-over' : 'room'} data-room={room.id} onClick={() => onChoose(room.id)}>
-                <RoomPicture items={itemsIn(home, room.id)} />
-                <span className="room-name">{room.name}</span>
-              </button>
+              <RoomCard home={home} room={room} over={drag?.over === room.id} onChoose={onChoose} />
             </li>
           ))}
         </ul>

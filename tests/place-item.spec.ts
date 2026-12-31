@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { holdUmbrella, inCupboard, kitchen, KITCHEN_AT_START, putInCupboard, settle, tap } from './steps';
+import { holdUmbrella, inCupboard, kitchenCard, putInCupboard, settle, tap } from './steps';
 
 test('puts one item in the chosen spot', async ({ page }) => {
   await holdUmbrella(page);
@@ -12,7 +12,7 @@ test('puts one item in the chosen spot', async ({ page }) => {
   await expect(inCupboard(page)).toHaveText(['Teal umbrella']);
   await settle(page);
   await tap(page, 'Back to home');
-  await expect(kitchen(page)).toHaveAccessibleName(`${KITCHEN_AT_START}, Teal umbrella`);
+  await expect(kitchenCard(page)).toHaveCount(4);
 });
 
 test('reaches a nested spot, clear of the Undo bar', async ({ page }) => {
@@ -40,11 +40,11 @@ test('goes back to choose another room', async ({ page }) => {
 test('cancel and undo leave the home as it was', async ({ page }) => {
   await holdUmbrella(page);
   await tap(page, 'Cancel');
-  await expect(kitchen(page)).toHaveAccessibleName(KITCHEN_AT_START);
+  await expect(kitchenCard(page)).toHaveCount(3);
   await holdUmbrella(page);
   await putInCupboard(page);
   await tap(page, 'Undo');
-  await expect(kitchen(page)).toHaveAccessibleName(KITCHEN_AT_START);
+  await expect(kitchenCard(page)).toHaveCount(3);
 });
 
 test('drags the item to a room, and a missed drop does nothing', async ({ page }) => {

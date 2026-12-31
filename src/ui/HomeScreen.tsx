@@ -1,10 +1,18 @@
-import { itemsIn } from '../catalogue/home';
 import type { Home } from '../catalogue/types';
 import { Icon } from './Icon';
-import { RoomPicture } from './RoomPicture';
+import { RoomCard } from './RoomCard';
 import { useFocusOnShow } from './useFocusOnShow';
 
-export function HomeScreen({ home, onAdd }: { home: Home; onAdd: () => void }) {
+interface Props {
+  home: Home;
+  /** False when the phone refused to keep the latest change. */
+  kept: boolean;
+  onAdd: () => void;
+  onOpen: (roomId: string) => void;
+  onSearch: () => void;
+}
+
+export function HomeScreen({ home, kept, onAdd, onOpen, onSearch }: Props) {
   const heading = useFocusOnShow<HTMLHeadingElement>();
   return (
     <main className="screen">
@@ -12,18 +20,17 @@ export function HomeScreen({ home, onAdd }: { home: Home; onAdd: () => void }) {
         <h1 tabIndex={-1} ref={heading}>Home</h1>
       </header>
       <div className="scroll above-add">
+        <button className="find" onClick={onSearch}>
+          <Icon name="find" />
+          Find something
+        </button>
+        {!kept && <p className="warning" role="alert">Your last change could not be saved. Closing Nook will lose it.</p>}
         <ul className="rooms">
-          {home.rooms.map((room) => {
-            const items = itemsIn(home, room.id);
-            return (
-              <li key={room.id}>
-                <div role="img" aria-label={items.map((i) => i.name).join(', ') || 'Empty'}>
-                  <RoomPicture items={items} />
-                </div>
-                <h2 className="room-name">{room.name}</h2>
-              </li>
-            );
-          })}
+          {home.rooms.map((room) => (
+            <li key={room.id}>
+              <RoomCard home={home} room={room} onChoose={onOpen} />
+            </li>
+          ))}
         </ul>
       </div>
       <button className="main add" onClick={onAdd}>

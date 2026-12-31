@@ -1,4 +1,4 @@
-import type { Problem } from '../add/flow';
+import type { Problem } from '../flow/flow';
 import type { Drawing } from '../catalogue/types';
 import { Icon } from './Icon';
 import { Sticker } from './Sticker';
