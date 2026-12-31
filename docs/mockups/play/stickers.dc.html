@@ -45,7 +45,7 @@ header{display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:64px
 .one{color:var(--ink)}.one .big .subject{height:min(80%,260px)}.one .panel{background:#fff}.one .row .main{background:#2f49d8;color:#fff}.where{font-size:20px;font-weight:600}
 .res{flex:1;background:#fff;padding:18px 14px}.empty{padding:20px 4px}
 @keyframes stick{from{transform:translateY(-60px) rotate(18deg) scale(1.35)}70%{transform:scale(.94)}to{transform:none}}
-@media (max-height:620px){.peel .st{width:76px;height:76px}.grp{padding:8px 12px 10px}}
+@media (max-width:350px){.bar .field{padding:0 12px;gap:8px}.bar .main{padding:0 12px;gap:6px}}.bar .field span{white-space:nowrap}@media (max-height:620px){.peel .st{width:76px;height:76px}.grp{padding:8px 12px 10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
@@ -149,10 +149,22 @@ class Component extends DCLogic {
     this.wasEditing = this.state.editing;
   }
   componentWillUnmount() { this.stopDrag && this.stopDrag(); }
-  // The second tap of a double tap must not act on the screen that just appeared.
+  // The second tap of a double tap must not act on the screen that just appeared,
+  // so every button waits a moment after a change of screen. Typing and dragging do not.
+  guard(x, depth = 0) {
+    if (!x || typeof x !== 'object' || depth > 4) return x;
+    Object.keys(x).forEach((k) => {
+      const f = x[k];
+      if (typeof f !== 'function') this.guard(f, depth + 1);
+      else if (!f.guarded && !['grab', 'setName', 'nameKey', 'setQ'].includes(k)) {
+        x[k] = (e) => { if (Date.now() >= (this.settled || 0)) f(e); };
+        x[k].guarded = true;
+      }
+    });
+    return x;
+  }
   go(screen, more) {
-    if (Date.now() < (this.settled || 0)) return;
-    this.settled = Date.now() + 500;
+    this.settled = Date.now() + 400;
     this.setState({ screen, note: null, editing: false, drag: null, over: null, ask: null, settled: false, ...more });
   }
   startAdd() { this.go('capture', { draft: null, room: null, at: null }); }
@@ -243,7 +255,7 @@ class Component extends DCLogic {
       it: open, move: () => this.startMove(s.items.find((i) => i.id === s.open)), remove: () => this.remove(s.items.find((i) => i.id === s.open)),
       back: () => this.go(s.back)
     };
-    return this.extra(v, { s, items, inside, exactly, at, d });
+    return this.guard(this.extra(v, { s, items, inside, exactly, at, d }));
   }
 
   arrived() {
