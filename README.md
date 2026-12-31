@@ -2,7 +2,7 @@
 
 A visual memory of your home. Know what you own and where it is.
 
-The first slice is being built: adding one item works with sample data and a pretend camera. Start with [vision](docs/vision.md), [design rules](docs/design.md), [first slice](docs/first-slice.md), and [agent workflow](docs/agent-workflow.md). Both Codex and Claude Code use the same project contract. Product decisions and current blockers live in `docs/`.
+The first slice is being built: adding an item and putting it away work with sample data and a pretend camera. Start with [vision](docs/vision.md), [design rules](docs/design.md), [first slice](docs/first-slice.md), and [agent workflow](docs/agent-workflow.md). Both Codex and Claude Code use the same project contract. Product decisions and current blockers live in `docs/`.
 
 ## Start work
 

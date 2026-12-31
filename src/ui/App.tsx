@@ -6,6 +6,9 @@ import type { Reader } from '../reader/types';
 import { CameraScreen } from './CameraScreen';
 import { CheckScreen } from './CheckScreen';
 import { HomeScreen } from './HomeScreen';
+import { RoomScreen } from './RoomScreen';
+import { RoomsScreen } from './RoomsScreen';
+import { SpotsScreen } from './SpotsScreen';
 import { Drawings } from './Sticker';
 
 const SETTLE_MS = 400;
@@ -21,6 +24,7 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
   const [sceneIndex, setSceneIndex] = useState(firstScene);
   const scene = scenes[sceneIndex % scenes.length]!;
   const { step } = state;
+  const home = { ...demoHome, items: state.items };
 
   const shot = step.at === 'looking' ? step.shot : null;
   useEffect(() => {
@@ -34,7 +38,7 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
     // The scene cannot change while looking.
   }, [shot, reader]);
 
-  // The second tap of a double tap must not act on the screen that just appeared.
+  // The second tap of a double tap must not act on, or take focus from, the screen that just appeared.
   const screen = screenOf(state);
   const shown = useRef({ screen, since: -Infinity });
   if (shown.current.screen !== screen) shown.current = { screen, since: performance.now() };
@@ -46,14 +50,12 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
   };
 
   return (
-    <div className="app" onClickCapture={ignoreEarlyTaps}>
+    <div className="app" onClickCapture={ignoreEarlyTaps} onMouseDownCapture={ignoreEarlyTaps}>
       <Drawings />
       {step.at === 'home' && (
         <HomeScreen
-          home={{ ...demoHome, items: state.items }}
-          lastAdded={state.lastAdded}
+          home={home}
           onAdd={() => send({ type: 'openCamera' })}
-          onUndo={() => send({ type: 'undo' })}
         />
       )}
       {(step.at === 'camera' || step.at === 'looking') && (
@@ -77,10 +79,36 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
           onEdit={() => send({ type: 'editName' })}
           onName={(name) => send({ type: 'setName', name })}
           onBack={() => send({ type: 'openCamera' })}
-          onKeep={() => {
-            send({ type: 'keep', id: crypto.randomUUID() });
+          onPutAway={() => send({ type: 'putAway' })}
+        />
+      )}
+      {step.at === 'rooms' && (
+        <RoomsScreen
+          home={home}
+          draft={step.draft}
+          onChoose={(roomId) => send({ type: 'chooseRoom', roomId })}
+          onCancel={() => send({ type: 'close' })}
+        />
+      )}
+      {step.at === 'spots' && (
+        <SpotsScreen
+          home={home}
+          roomId={step.roomId}
+          draft={step.draft}
+          onChoose={(placeId) => {
+            send({ type: 'place', placeId, id: crypto.randomUUID() });
             setSceneIndex((i) => i + 1);
           }}
+          onBack={() => send({ type: 'backToRooms' })}
+        />
+      )}
+      {step.at === 'room' && (
+        <RoomScreen
+          home={home}
+          roomId={step.roomId}
+          added={step.added}
+          onBack={() => send({ type: 'close' })}
+          onUndo={() => send({ type: 'undo' })}
         />
       )}
     </div>

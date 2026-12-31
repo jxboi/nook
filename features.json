@@ -31,7 +31,7 @@
       "Confirm saves exactly one item at the selected place",
       "Cancel saves nothing"
     ],
-    "status": "failing"
+    "status": "passing"
   },
   {
     "id": "find-item",

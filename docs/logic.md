@@ -1,6 +1,6 @@
 # How it works
 
-Adding one item is implemented with a fake reader; the rest is proposed. Keep this page in sync with the code once work starts.
+Adding one item and putting it away are implemented with a fake reader; the rest is proposed. Keep this page in sync with the code once work starts.
 
 ```mermaid
 flowchart TD
@@ -23,14 +23,16 @@ flowchart TD
 - An AI description may contain category, visible text, brand if clear, colour and useful observed attributes. Estimates are labelled estimates. Unknown fields stay unknown. Users can correct fields.
 - Capture source and time are not location evidence. The user chooses the location; a suggested place must never override that choice.
 
-## Adding one item, as built
+## Adding and putting away, as built
 
 - The camera opens only when the person taps Add. It is a drawing for now, and no camera permission is requested.
 - Each picture has a number. An answer counts only if it is for the current picture and the person is still waiting, so late answers are ignored.
-- When the reader is sure, its name is a suggestion that can be changed. When it is not, no name is filled in and the person picks or types one. A blank name cannot be added.
-- Add it saves one item with no place, shown under Not put away yet. Choosing the place is the next feature.
+- When the reader is sure, its name is a suggestion that can be changed. When it is not, no name is filled in and the person picks or types one. A blank name cannot be put away.
+- Put away asks for the room, then the spot. Nothing is saved until a spot is chosen; then exactly one item is saved there and its room is shown. Every room offers Somewhere else, so a missing spot never blocks saving.
+- A room can be tapped, or the item dragged onto it. A drop anywhere else does nothing.
+- Cancel at the room question returns home and saves nothing. Back from the spots returns to the rooms.
 - Going back to the camera drops the suggestion and saves nothing. Nothing in view, or a failed reading, also returns to the camera, with a message.
-- Undo removes the last item added, and is still offered after opening and closing the camera, until another picture is taken.
+- Undo removes the item just put away and returns home. It is offered until the person leaves that room.
 - Buttons ignore taps for 0.4 seconds after a new screen appears, or when the check screen turns from a question to a name, so a double tap never acts twice.
 - Nothing survives a reload yet; that belongs to `find-item`.
 

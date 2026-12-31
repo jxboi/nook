@@ -35,4 +35,8 @@
 
 - The owner's reply to the simpler redesign was "Much better", with nothing named as still off. Read as a yes to the direction, so building resumed in that look. Details can still change.
 - Typeface is now Figtree. Drawings live in the page itself, because their shading may not load from a separate file on every phone browser.
-- After adding, Undo sits beside Not put away yet instead of in a floating bar, so it never covers the rooms on a small phone.
+
+## 2026-12-31 — putting away
+
+- An item is saved only once it has a spot, as in the mockup. The temporary Not put away yet group on Home is gone.
+- After saving, the app shows the room the item is now in. Opening a room from Home comes with `find-item`.
