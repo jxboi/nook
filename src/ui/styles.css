@@ -3,7 +3,6 @@
   --blue: #2f49d8;
   --yellow: #ffd52e;
   --tint: #e7eaff;
-  --focus: #ff7a4d;
   --radius: 14px;
   color-scheme: light;
 }
@@ -14,8 +13,10 @@ h1, h2, p, ul { margin: 0; padding: 0; }
 button, input { font: inherit; color: inherit; }
 button { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 button:disabled { opacity: .45; cursor: default; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-h1:focus, .note:focus { outline: none; }
+/* Two tones, so the ring shows on every background. */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+.camera :focus-visible, .note :focus-visible { outline-color: #fff; box-shadow: none; }
+h1:focus, .note:focus { outline: none; box-shadow: none; }
 
 .app { height: 100%; max-width: 480px; margin: 0 auto; overflow: hidden; color: var(--ink); font: 500 17px/1.35 'Rubik Variable', sans-serif; }
 .screen { position: relative; height: 100%; display: flex; flex-direction: column; }
@@ -87,6 +88,12 @@ header h1 { font-size: 20px; }
   header { min-height: 52px; padding: 4px 8px; }
   .panel { padding: 14px 16px; gap: 6px; }
   .shutter { width: 60px; height: 60px; }
+}
+/* Sideways, or with a keyboard open: scroll the whole screen. */
+@media (max-height: 460px) {
+  .check { overflow-y: auto; }
+  .check .big { flex: none; height: 110px; }
+  .check .panel { flex: 1 0 auto; max-height: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }

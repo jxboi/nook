@@ -43,7 +43,7 @@ export function reduce(state: State, event: Event): State {
     case 'shoot': {
       if (step.at !== 'camera') return state;
       const shot = state.shots + 1;
-      return { ...state, shots: shot, step: { at: 'looking', shot } };
+      return { ...state, shots: shot, lastAdded: null, step: { at: 'looking', shot } };
     }
     case 'read': {
       if (!answers(event.shot)) return state;

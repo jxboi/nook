@@ -12,14 +12,15 @@ interface Props {
 
 export function HomeScreen({ home, lastAdded, onAdd, onUndo }: Props) {
   const note = useRef<HTMLDivElement>(null);
-  useEffect(() => note.current?.focus({ preventScroll: true }), []);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => (note.current ?? heading.current)?.focus({ preventScroll: true }), [lastAdded]);
 
   const unplaced = home.items.filter((i) => i.placeId === null);
   const placeName = new Map(home.places.map((p) => [p.id, p]));
 
   return (
     <main className="screen">
-      <h1 className="visually-hidden">My home</h1>
+      <h1 className="visually-hidden" tabIndex={-1} ref={heading}>My home</h1>
       <div className="scroll wall-list">
         {unplaced.length > 0 && <Band title="Not put away yet" colour="#fff" items={unplaced} newId={lastAdded?.id} />}
         {home.rooms.map((room) => (

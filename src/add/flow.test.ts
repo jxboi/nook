@@ -52,6 +52,12 @@ describe('adding one item', () => {
     expect(run(...looking, { type: 'readFailed', shot: 1 }).step).toEqual({ at: 'camera', problem: 'failed' });
   });
 
+  it('stops offering undo once another picture is taken', () => {
+    const state = run(...looking, { type: 'read', shot: 1, reading: umbrella }, { type: 'keep', id: 'a' }, ...looking, { type: 'close' });
+    expect(state.lastAdded).toBeNull();
+    expect(state.items).toHaveLength(saved + 1);
+  });
+
   it('undoes only the last item added, even after opening the camera again', () => {
     const state = run(...looking, { type: 'read', shot: 1, reading: umbrella }, { type: 'keep', id: 'a' }, { type: 'openCamera' }, { type: 'close' }, { type: 'undo' });
     expect(state.items).toEqual(demoHome.items);

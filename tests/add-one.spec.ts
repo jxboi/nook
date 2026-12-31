@@ -82,6 +82,31 @@ test('skips a suggestion and saves nothing', async ({ page }) => {
   await expect(stickers(page)).toHaveCount(10);
 });
 
+test('keeps keyboard focus on the home screen', async ({ page }) => {
+  const focused = () => page.evaluate(() => document.activeElement?.textContent);
+  await page.goto('/');
+  await tap(page, 'Add something');
+  await tap(page, 'Close camera');
+  expect(await focused()).toBe('My home');
+  await photograph(page);
+  await expect(page.getByRole('button', { name: 'Add it' })).toBeVisible();
+  await settle(page);
+  await tap(page, 'Add it');
+  await tap(page, 'Undo');
+  expect(await focused()).toBe('My home');
+});
+
+test('can reach Add it on a very short screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 300 });
+  await page.goto('/');
+  await photograph(page, 1);
+  await expect(page.getByRole('button', { name: 'Phone charger' })).toBeVisible();
+  await settle(page);
+  await tap(page, 'Phone charger');
+  await page.getByRole('button', { name: 'Add it' }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole('button', { name: 'Add it' })).toBeInViewport({ ratio: 1 });
+});
+
 test('says when nothing is in view or reading fails', async ({ page }) => {
   await page.goto('/');
   await photograph(page, 3);

@@ -59,6 +59,7 @@ export function App({ reader }: { reader: Reader<Scene> }) {
           problem={step.at === 'camera' ? step.problem : null}
           onShoot={() => send({ type: 'shoot' })}
           onOther={() => {
+            shown.current.since = performance.now();
             setSceneIndex((i) => i + 1);
             send({ type: 'openCamera' });
           }}
