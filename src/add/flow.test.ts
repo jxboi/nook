@@ -16,27 +16,20 @@ describe('adding one item', () => {
     expect(state.items).toHaveLength(saved);
   });
 
-  it('keeps exactly one item, with no place claimed', () => {
-    const keep: Event = { type: 'keep', id: 'a' };
-    const state = run(...looking, { type: 'read', shot: 1, reading: umbrella }, keep, keep);
-    expect(state.items).toHaveLength(saved + 1);
-    expect(state.items[0]).toEqual({ id: 'a', name: 'Teal umbrella', drawing: 'umbrella', placeId: null });
-  });
-
   it('uses the corrected name', () => {
-    const state = run(...looking, { type: 'read', shot: 1, reading: umbrella }, { type: 'editName' }, { type: 'setName', name: '  Beach umbrella ' }, { type: 'keep', id: 'a' });
-    expect(state.items[0]?.name).toBe('Beach umbrella');
+    const state = run(...looking, { type: 'read', shot: 1, reading: umbrella }, { type: 'editName' }, { type: 'setName', name: '  Beach umbrella ' }, { type: 'putAway' });
+    expect(state.step).toEqual({ at: 'rooms', draft: { name: 'Beach umbrella', drawing: 'umbrella' } });
   });
 
-  it('assumes no name when the reader is unsure, and will not keep a blank one', () => {
-    const state = run(...looking, { type: 'read', shot: 1, reading: unsure }, { type: 'keep', id: 'a' });
+  it('assumes no name when the reader is unsure, and will not put away a blank one', () => {
+    const state = run(...looking, { type: 'read', shot: 1, reading: unsure }, { type: 'putAway' });
     expect(state.step).toMatchObject({ at: 'check', name: '' });
     expect(state.items).toHaveLength(saved);
   });
 
   it('skips a suggestion without saving', () => {
     const state = run(...looking, { type: 'read', shot: 1, reading: umbrella }, { type: 'close' });
-    expect(state).toMatchObject({ step: { at: 'home' }, lastAdded: null });
+    expect(state.step).toEqual({ at: 'home' });
     expect(state.items).toHaveLength(saved);
   });
 
@@ -51,15 +44,35 @@ describe('adding one item', () => {
     expect(run(...looking, { type: 'read', shot: 1, reading: { kind: 'nothing' } }).step).toEqual({ at: 'camera', problem: 'nothing' });
     expect(run(...looking, { type: 'readFailed', shot: 1 }).step).toEqual({ at: 'camera', problem: 'failed' });
   });
+});
 
-  it('stops offering undo once another picture is taken', () => {
-    const state = run(...looking, { type: 'read', shot: 1, reading: umbrella }, { type: 'keep', id: 'a' }, ...looking, { type: 'close' });
-    expect(state.lastAdded).toBeNull();
-    expect(state.items).toHaveLength(saved + 1);
+describe('putting it away', () => {
+  const ready: Event[] = [...looking, { type: 'read', shot: 1, reading: umbrella }, { type: 'putAway' }];
+  const place: Event = { type: 'place', placeId: 'store/hooks', id: 'a' };
+  const umbrellaOnHook = { id: 'a', name: 'Teal umbrella', drawing: 'umbrella', placeId: 'store/hooks' };
+
+  it('saves exactly one item, at the chosen place', () => {
+    const state = run(...ready, { type: 'chooseRoom', roomId: 'store' }, place, place);
+    expect(state.items).toEqual([...demoHome.items, umbrellaOnHook]);
+    expect(state.step).toEqual({ at: 'room', roomId: 'store', added: umbrellaOnHook });
   });
 
-  it('undoes only the last item added, even after opening the camera again', () => {
-    const state = run(...looking, { type: 'read', shot: 1, reading: umbrella }, { type: 'keep', id: 'a' }, { type: 'openCamera' }, { type: 'close' }, { type: 'undo' });
-    expect(state.items).toEqual(demoHome.items);
+  it('saves nothing until a spot is chosen', () => {
+    expect(run(...ready, place).items).toEqual(demoHome.items);
+    expect(run(...ready, { type: 'chooseRoom', roomId: 'store' }).items).toEqual(demoHome.items);
+  });
+
+  it('can change the room before choosing a spot', () => {
+    const state = run(...ready, { type: 'chooseRoom', roomId: 'kitchen' }, { type: 'backToRooms' }, { type: 'chooseRoom', roomId: 'store' }, place);
+    expect(state.items.at(-1)).toEqual(umbrellaOnHook);
+  });
+
+  it('saves nothing when cancelled', () => {
+    expect(run(...ready, { type: 'close' })).toMatchObject({ step: { at: 'home' }, items: demoHome.items });
+  });
+
+  it('undoes only the item just put away', () => {
+    const state = run(...ready, { type: 'chooseRoom', roomId: 'store' }, place, { type: 'undo' }, { type: 'undo' });
+    expect(state).toMatchObject({ step: { at: 'home' }, items: demoHome.items });
   });
 });

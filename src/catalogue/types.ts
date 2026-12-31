@@ -19,8 +19,8 @@ export interface Item {
   id: string;
   name: string;
   drawing: Drawing;
-  /** Where the person last put it. Null means they have not said yet. */
-  placeId: string | null;
+  /** Where the person last put it. */
+  placeId: string;
 }
 
 export interface Home {

@@ -2,7 +2,7 @@
 
 ## Current state
 
-Adding one item works in the app with sample data, a pretend camera and a scripted reader, in the simpler look you called "Much better". Search, opening a room and putting things away are not built yet, so those parts exist only in the mockup (`docs/mockups/play/calm.dc.html`). The build gate is GO for the first slice. Nothing is marked passing unless `features.json` says so.
+Adding one item and putting it away work in the app with sample data, a pretend camera and a scripted reader, in the simpler look you called "Much better". Search, opening a room from Home, and moving or removing things are not built yet, and nothing is kept after a reload, so those parts exist only in the mockup (`docs/mockups/play/calm.dc.html`). The build gate is GO for the first slice. Nothing is marked passing unless `features.json` says so.
 
 ## Open decisions
 

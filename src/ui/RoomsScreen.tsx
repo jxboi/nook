@@ -1,0 +1,74 @@
+import { useRef, useState, type PointerEvent } from 'react';
+import type { Draft } from '../add/flow';
+import { itemsIn } from '../catalogue/home';
+import type { Home } from '../catalogue/types';
+import { Icon } from './Icon';
+import { RoomPicture } from './RoomPicture';
+import { Sticker } from './Sticker';
+import { useFocusOnShow } from './useFocusOnShow';
+
+interface Props {
+  home: Home;
+  draft: Draft;
+  onChoose: (roomId: string) => void;
+  onCancel: () => void;
+}
+
+const roomUnder = (e: PointerEvent) =>
+  document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest<HTMLElement>('[data-room]')).find(Boolean)?.dataset.room ?? null;
+
+/** Tap a room, or drag the item onto it. */
+export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
+  const heading = useFocusOnShow<HTMLHeadingElement>();
+  const from = useRef<{ x: number; y: number } | null>(null);
+  const [drag, setDrag] = useState<{ x: number; y: number; over: string | null } | null>(null);
+  const drop = () => {
+    from.current = null;
+    setDrag(null);
+  };
+
+  return (
+    <main className="screen">
+      <header className="over">
+        <button className="round" onClick={onCancel} aria-label="Cancel">
+          <Icon name="close" />
+        </button>
+        <div className="holding">
+          <div
+            className="held can-drag"
+            style={drag ? { translate: `${drag.x}px ${drag.y}px`, scale: 1.1 } : undefined}
+            onPointerDown={(e) => {
+              if (e.button !== 0 || !e.isPrimary) return;
+              e.currentTarget.setPointerCapture(e.pointerId);
+              from.current = { x: e.clientX, y: e.clientY };
+            }}
+            onPointerMove={(e) => {
+              if (from.current) setDrag({ x: e.clientX - from.current.x, y: e.clientY - from.current.y, over: roomUnder(e) });
+            }}
+            onPointerUp={(e) => {
+              const room = from.current && roomUnder(e);
+              drop();
+              if (room) onChoose(room);
+            }}
+            onPointerCancel={drop}
+          >
+            <Sticker drawing={draft.drawing} />
+          </div>
+          <h1 tabIndex={-1} ref={heading}>Which room?</h1>
+        </div>
+      </header>
+      <div className="scroll">
+        <ul className="rooms">
+          {home.rooms.map((room) => (
+            <li key={room.id}>
+              <button className={drag?.over === room.id ? 'room is-over' : 'room'} data-room={room.id} onClick={() => onChoose(room.id)}>
+                <RoomPicture items={itemsIn(home, room.id)} />
+                <span className="room-name">{room.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </main>
+  );
+}

@@ -11,10 +11,10 @@ interface Props {
   onEdit: () => void;
   onName: (name: string) => void;
   onBack: () => void;
-  onKeep: () => void;
+  onPutAway: () => void;
 }
 
-export function CheckScreen({ candidate, name, editing, onEdit, onName, onBack, onKeep }: Props) {
+export function CheckScreen({ candidate, name, editing, onEdit, onName, onBack, onPutAway }: Props) {
   const heading = useFocusOnShow<HTMLHeadingElement>();
   const box = useRef<HTMLInputElement>(null);
   const blank = !name.trim();
@@ -41,7 +41,7 @@ export function CheckScreen({ candidate, name, editing, onEdit, onName, onBack, 
         className="foot"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!blank) onKeep();
+          if (!blank) onPutAway();
         }}
       >
         {editing ? (
@@ -67,7 +67,7 @@ export function CheckScreen({ candidate, name, editing, onEdit, onName, onBack, 
             <button type="button" onClick={onEdit}>Something else</button>
           </div>
         ) : (
-          <button type="submit" className="main" disabled={blank}>Add it</button>
+          <button type="submit" className="main" disabled={blank}>Put away</button>
         )}
       </form>
     </main>

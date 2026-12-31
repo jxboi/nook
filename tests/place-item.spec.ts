@@ -1,0 +1,80 @@
+import { expect, test } from '@playwright/test';
+import { holdUmbrella, inCupboard, kitchen, KITCHEN_AT_START, putInCupboard, settle, tap } from './steps';
+
+test('puts one item in the chosen spot', async ({ page }) => {
+  await holdUmbrella(page);
+  await expect(page.getByRole('heading', { name: 'Which room?' })).toBeFocused();
+  await tap(page, 'Kitchen');
+  await expect(page.getByRole('heading', { name: 'Where in the kitchen?' })).toBeFocused();
+  const box = (await page.getByRole('button', { name: 'Cupboard' }).boundingBox())!;
+  for (let i = 0; i < 2; i++) await page.touchscreen.tap(box.x + 40, box.y + 30);
+  await expect(page.getByRole('heading', { name: 'Kitchen' })).toBeVisible();
+  await expect(inCupboard(page)).toHaveText(['Teal umbrella']);
+  await settle(page);
+  await tap(page, 'Back to home');
+  await expect(kitchen(page)).toHaveAccessibleName(`${KITCHEN_AT_START}, Teal umbrella`);
+});
+
+test('reaches a nested spot, clear of the Undo bar', async ({ page }) => {
+  await holdUmbrella(page);
+  await tap(page, 'Storeroom');
+  await tap(page, 'Hooks');
+  const thing = (await page.getByRole('region', { name: 'Hooks' }).getByRole('listitem').boundingBox())!;
+  const bar = (await page.getByRole('status').boundingBox())!;
+  expect(thing.y + thing.height).toBeLessThanOrEqual(bar.y);
+  await tap(page, 'Undo');
+  await holdUmbrella(page);
+  await tap(page, 'Bedroom');
+  await tap(page, 'Wardrobe, top shelf');
+  await expect(page.getByRole('region', { name: 'Wardrobe, top shelf' }).getByRole('listitem')).toHaveText(['Red backpack', 'Teal umbrella']);
+});
+
+test('goes back to choose another room', async ({ page }) => {
+  await holdUmbrella(page);
+  await tap(page, 'Bedroom');
+  await tap(page, 'Back to rooms');
+  await putInCupboard(page);
+  await expect(inCupboard(page)).toHaveText(['Teal umbrella']);
+});
+
+test('cancel and undo leave the home as it was', async ({ page }) => {
+  await holdUmbrella(page);
+  await tap(page, 'Cancel');
+  await expect(kitchen(page)).toHaveAccessibleName(KITCHEN_AT_START);
+  await holdUmbrella(page);
+  await putInCupboard(page);
+  await tap(page, 'Undo');
+  await expect(kitchen(page)).toHaveAccessibleName(KITCHEN_AT_START);
+});
+
+test('drags the item to a room, and a missed drop does nothing', async ({ page }) => {
+  await holdUmbrella(page);
+  const held = (await page.locator('.can-drag').boundingBox())!;
+  const room = (await page.getByRole('button', { name: 'Bedroom' }).boundingBox())!;
+  const drag = async (x: number, y: number) => {
+    await page.mouse.move(held.x + 38, held.y + 38);
+    await page.mouse.down();
+    await page.mouse.move(x, y, { steps: 5 });
+  };
+  await drag(held.x + 150, held.y + 20);
+  await page.mouse.up();
+  await expect(page.getByRole('heading', { name: 'Which room?' })).toBeVisible();
+  expect(await page.locator('.can-drag').boundingBox()).toEqual(held);
+  await drag(room.x + 60, room.y + 60);
+  await expect(page.getByRole('button', { name: 'Bedroom' })).toHaveClass(/is-over/);
+  await page.mouse.up();
+  await expect(page.getByRole('heading', { name: 'Where in the bedroom?' })).toBeVisible();
+});
+
+test('a double tap on Something else keeps focus in the name box', async ({ page }) => {
+  await page.goto('/?scene=charger');
+  await tap(page, 'Add');
+  await tap(page, 'Take the picture');
+  const other = page.getByRole('button', { name: 'Something else' });
+  await expect(other).toBeVisible();
+  await settle(page);
+  const box = (await other.boundingBox())!;
+  for (let i = 0; i < 2; i++) await page.touchscreen.tap(box.x + 60, box.y + 30);
+  await page.waitForTimeout(100);
+  await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
+});
