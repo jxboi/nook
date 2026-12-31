@@ -151,3 +151,15 @@ test('shows keyboard focus on the camera button', async ({ page }) => {
   await expect(shutter).toHaveCSS('outline-style', 'solid');
   await expect(shutter).toHaveCSS('outline-color', 'rgb(47, 95, 208)');
 });
+
+test('a double tap on an answer does not also open name editing', async ({ page }) => {
+  await page.goto('/?scene=charger');
+  await photograph(page);
+  const answer = page.getByRole('button', { name: 'Power adapter' });
+  await expect(answer).toBeVisible();
+  await settle(page);
+  const box = (await answer.boundingBox())!;
+  for (let i = 0; i < 2; i++) await page.touchscreen.tap(box.x + box.width - 12, box.y + box.height / 2);
+  await expect(page.getByRole('heading', { name: 'Power adapter' })).toBeVisible();
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+});

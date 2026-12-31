@@ -20,7 +20,8 @@ h1:focus, [role=status]:focus { outline: none; }
 
 .app { height: 100%; max-width: 480px; margin: 0 auto; overflow: hidden; color: var(--ink); font: 400 17px/1.35 'Figtree Variable', sans-serif; }
 .screen { position: relative; height: 100%; display: flex; flex-direction: column; }
-.scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 4px var(--edge) 120px; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 8px var(--edge) 120px; }
+.scroll:focus-visible { outline-offset: -3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .drawings { position: absolute; width: 0; height: 0; overflow: hidden; }
 .icon { display: block; width: 24px; height: 24px; }
@@ -33,7 +34,7 @@ header .round { margin-left: -10px; }
 .main { min-height: 56px; border-radius: 28px; background: var(--action); color: #fff; font-weight: 600; text-align: center; }
 
 /* Home */
-header h1 { padding: 4px 0 14px; }
+header h1 { padding: 4px 0 10px; }
 .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
 .rooms h2 { padding: 10px 4px 0; }
 .pic { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; place-items: center; align-content: center; aspect-ratio: 1; padding: 20px; border-radius: var(--card); background: #fff; }
@@ -55,7 +56,7 @@ header h1 { padding: 4px 0 14px; }
 .view { flex: 1; min-height: 0; display: grid; place-items: center; background: linear-gradient(transparent 56%, #c5c8cc 56%); }
 .view .sticker { width: min(58%, 50vh); aspect-ratio: 1; filter: none; }
 .view-message { position: absolute; left: 50%; bottom: 136px; width: max-content; max-width: calc(100% - 40px); translate: -50%; padding: 12px 20px; border-radius: 24px; background: #fff; font-weight: 600; text-align: center; }
-.shutter { position: absolute; left: 50%; bottom: max(34px, env(safe-area-inset-bottom)); width: 76px; height: 76px; translate: -50%; border: 5px solid #d9dbde; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #fff; }
+.shutter { position: absolute; left: 50%; bottom: max(34px, env(safe-area-inset-bottom)); width: 76px; height: 76px; translate: -50%; border: 3px solid var(--ink); border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #fff; }
 .shutter:focus-visible { outline-width: 4px; outline-offset: 7px; }
 .shutter[aria-disabled=true] { opacity: .45; }
 

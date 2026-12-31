@@ -9,8 +9,12 @@ import { HomeScreen } from './HomeScreen';
 import { Drawings } from './Sticker';
 
 const SETTLE_MS = 400;
-/** The camera and "looking" are one screen to the person. */
-const screenOf = (state: State) => (state.step.at === 'looking' ? 'camera' : state.step.at);
+/** What the person sees as one screen. Buttons move when the check screen turns from a question to a name. */
+const screenOf = ({ step }: State) => {
+  if (step.at === 'looking') return 'camera';
+  if (step.at !== 'check') return step.at;
+  return step.editing ? 'check: editing' : step.name.trim() ? 'check: named' : 'check: asking';
+};
 
 export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene: number }) {
   const [state, send] = useReducer(reduce, demoHome.items, start);

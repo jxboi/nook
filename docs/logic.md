@@ -31,7 +31,7 @@ flowchart TD
 - Add it saves one item with no place, shown under Not put away yet. Choosing the place is the next feature.
 - Going back to the camera drops the suggestion and saves nothing. Nothing in view, or a failed reading, also returns to the camera, with a message.
 - Undo removes the last item added, and is still offered after opening and closing the camera, until another picture is taken.
-- Buttons ignore taps for 0.4 seconds after a new screen appears, so a double tap never acts twice.
+- Buttons ignore taps for 0.4 seconds after a new screen appears, or when the check screen turns from a question to a name, so a double tap never acts twice.
 - Nothing survives a reload yet; that belongs to `find-item`.
 
 ## Example decisions
