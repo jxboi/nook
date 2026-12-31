@@ -35,6 +35,26 @@ header { flex: none; padding: max(12px, env(safe-area-inset-top)) var(--edge) 0;
 header .round { margin-left: -10px; }
 .main { min-height: 56px; border-radius: 28px; background: var(--action); color: #fff; font-weight: 600; text-align: center; }
 
+/* Find */
+.find { flex: none; display: flex; align-items: center; gap: 10px; width: 100%; height: 50px; padding: 0 16px; border-radius: 25px; background: #fff; color: var(--soft); }
+.scroll > .find { margin-bottom: 22px; }
+.find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; color: var(--ink); }
+.find input::placeholder { color: var(--soft); opacity: 1; }
+.find:focus-within { outline: 2px solid var(--action); }
+.search-top { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; }
+.search-top .find { flex: 1; min-width: 0; width: auto; }
+.cancel { font-weight: 600; }
+.empty { padding: 16px 4px; color: var(--soft); }
+.warning { margin-bottom: 22px; padding: 14px 18px; border-radius: 18px; background: #fff; }
+.list .result { display: flex; align-items: center; gap: 16px; min-height: 72px; padding-block: 8px; }
+.result .sticker { flex: none; width: 46px; height: 46px; }
+.result span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.result small { display: block; font-size: 15px; font-weight: 400; color: var(--soft); }
+
+/* Item */
+.where { margin-top: 6px; color: var(--soft); }
+.remove { margin-top: 6px; font-weight: 600; text-align: center; color: var(--soft); }
+
 /* Home */
 header h1 { padding: 4px 0 10px; }
 .rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
@@ -44,7 +64,8 @@ header h1 { padding: 4px 0 10px; }
 .pic .sticker { width: 100%; aspect-ratio: 1; }
 .pic.solo { grid-template-columns: 62%; justify-content: center; }
 .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; padding: 22px 12px 18px; border-radius: var(--card); background: #fff; }
-.thing { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; text-align: center; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.shelf li { min-width: 0; }
+.thing { width: 100%; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; text-align: center; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
 .thing span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; max-width: 100%; overflow: hidden; }
 .thing .sticker { width: 68px; height: 68px; }
 .is-new .sticker { animation: put .34s cubic-bezier(.2, .9, .3, 1.2); }

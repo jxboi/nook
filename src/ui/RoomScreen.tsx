@@ -1,24 +1,27 @@
 import { useEffect, useRef } from 'react';
 import { placesIn } from '../catalogue/home';
-import type { Home, Item } from '../catalogue/types';
+import type { Home } from '../catalogue/types';
+import type { Done } from '../flow/flow';
 import { Icon } from './Icon';
 import { Sticker } from './Sticker';
+import { UndoBar } from './UndoBar';
 
 interface Props {
   home: Home;
   roomId: string;
-  added: Item;
+  done: Done | null;
+  onOpen: (itemId: string) => void;
   onBack: () => void;
   onUndo: () => void;
 }
 
-export function RoomScreen({ home, roomId, added, onBack, onUndo }: Props) {
-  const note = useRef<HTMLDivElement>(null);
-  const newest = useRef<HTMLLIElement>(null);
+export function RoomScreen({ home, roomId, done, onOpen, onBack, onUndo }: Props) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const changed = useRef<HTMLLIElement>(null);
   useEffect(() => {
-    newest.current?.scrollIntoView({ block: 'nearest' });
-    note.current?.focus({ preventScroll: true });
-  }, []);
+    if (done) changed.current?.scrollIntoView({ block: 'nearest' });
+    else heading.current?.focus({ preventScroll: true });
+  }, [done]);
 
   const room = home.rooms.find((r) => r.id === roomId)!;
   const shelves = placesIn(home, roomId)
@@ -31,27 +34,27 @@ export function RoomScreen({ home, roomId, added, onBack, onUndo }: Props) {
         <button className="round" onClick={onBack} aria-label="Back to home">
           <Icon name="back" />
         </button>
-        <h1>{room.name}</h1>
+        <h1 tabIndex={-1} ref={heading}>{room.name}</h1>
       </header>
-      <div className="scroll above-note">
+      <div className={done ? 'scroll above-note' : 'scroll'}>
+        {!shelves.length && <p className="empty">Nothing here yet</p>}
         {shelves.map(({ place, items }) => (
           <section key={place.id} className="place" aria-labelledby={place.id}>
             <h2 id={place.id}>{place.name}</h2>
             <ul className="shelf">
               {items.map((item) => (
-                <li key={item.id} className={item === added ? 'thing is-new' : 'thing'} ref={item === added ? newest : null}>
-                  <Sticker drawing={item.drawing} />
-                  <span>{item.name}</span>
+                <li key={item.id} className={item.id === done?.itemId ? 'is-new' : ''} ref={item.id === done?.itemId ? changed : null}>
+                  <button className="thing" onClick={() => onOpen(item.id)}>
+                    <Sticker drawing={item.drawing} />
+                    <span>{item.name}</span>
+                  </button>
                 </li>
               ))}
             </ul>
           </section>
         ))}
       </div>
-      <div className="note" role="status" tabIndex={-1} ref={note}>
-        <span>Put away</span>
-        <button onClick={onUndo}>Undo</button>
-      </div>
+      {done && <UndoBar done={done} onUndo={onUndo} />}
     </main>
   );
 }

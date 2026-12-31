@@ -24,5 +24,5 @@ export const putInCupboard = async (page: Page) => {
   await tap(page, 'Kitchen');
   await tap(page, 'Cupboard');
 };
-export const kitchen = (page: Page) => page.getByRole('img', { name: /^Blue measuring spoon/ });
-export const KITCHEN_AT_START = 'Blue measuring spoon, Corkscrew, White mug';
+/** How many things the Kitchen card shows. It starts with 3. */
+export const kitchenCard = (page: Page) => page.getByRole('button', { name: 'Kitchen', exact: true }).locator('.sticker');

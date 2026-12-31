@@ -8,6 +8,8 @@ export interface Place {
   roomId: string;
   /** Where in the room, such as "Second drawer". */
   name: string;
+  /** True for "Somewhere else": the person named only the room. */
+  roomOnly?: boolean;
 }
 
 export interface Room {
@@ -19,6 +21,8 @@ export interface Item {
   id: string;
   name: string;
   drawing: Drawing;
+  /** Other words that find it, such as "camping". */
+  words?: string;
   /** Where the person last put it. */
   placeId: string;
 }

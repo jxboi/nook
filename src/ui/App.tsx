@@ -1,13 +1,16 @@
 import { useEffect, useReducer, useRef, useState, type MouseEvent } from 'react';
-import { reduce, start, type State } from '../add/flow';
+import { reduce, start, type State } from '../flow/flow';
 import { demoHome } from '../catalogue/demoHome';
+import { loadItems, saveItems } from '../catalogue/saved';
 import { scenes, type Scene } from '../reader/fakeReader';
 import type { Reader } from '../reader/types';
 import { CameraScreen } from './CameraScreen';
 import { CheckScreen } from './CheckScreen';
 import { HomeScreen } from './HomeScreen';
+import { ItemScreen } from './ItemScreen';
 import { RoomScreen } from './RoomScreen';
 import { RoomsScreen } from './RoomsScreen';
+import { SearchScreen } from './SearchScreen';
 import { SpotsScreen } from './SpotsScreen';
 import { Drawings } from './Sticker';
 
@@ -15,16 +18,25 @@ const SETTLE_MS = 400;
 /** What the person sees as one screen. Buttons move when the check screen turns from a question to a name. */
 const screenOf = ({ step }: State) => {
   if (step.at === 'looking') return 'camera';
+  if (step.at === 'room' || step.at === 'search') return step.done ? `${step.at}: ${step.done.label}` : step.at;
   if (step.at !== 'check') return step.at;
   return step.editing ? 'check: editing' : step.name.trim() ? 'check: named' : 'check: asking';
 };
 
 export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene: number }) {
-  const [state, send] = useReducer(reduce, demoHome.items, start);
+  const [state, send] = useReducer(reduce, demoHome, (home) => start(loadItems(home)));
   const [sceneIndex, setSceneIndex] = useState(firstScene);
   const scene = scenes[sceneIndex % scenes.length]!;
   const { step } = state;
   const home = { ...demoHome, items: state.items };
+
+  const [kept, setKept] = useState(true);
+  const loaded = useRef(state.items);
+  useEffect(() => {
+    if (state.items === loaded.current) return;
+    loaded.current = state.items;
+    setKept(saveItems(state.items));
+  }, [state.items]);
 
   const shot = step.at === 'looking' ? step.shot : null;
   useEffect(() => {
@@ -55,7 +67,10 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
       {step.at === 'home' && (
         <HomeScreen
           home={home}
+          kept={kept}
           onAdd={() => send({ type: 'openCamera' })}
+          onOpen={(roomId) => send({ type: 'openRoom', roomId })}
+          onSearch={() => send({ type: 'openSearch' })}
         />
       )}
       {(step.at === 'camera' || step.at === 'looking') && (
@@ -87,7 +102,7 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
           home={home}
           draft={step.draft}
           onChoose={(roomId) => send({ type: 'chooseRoom', roomId })}
-          onCancel={() => send({ type: 'close' })}
+          onCancel={() => send({ type: 'back' })}
         />
       )}
       {step.at === 'spots' && (
@@ -97,7 +112,7 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
           draft={step.draft}
           onChoose={(placeId) => {
             send({ type: 'place', placeId, id: crypto.randomUUID() });
-            setSceneIndex((i) => i + 1);
+            if (!step.moving) setSceneIndex((i) => i + 1);
           }}
           onBack={() => send({ type: 'backToRooms' })}
         />
@@ -106,9 +121,30 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
         <RoomScreen
           home={home}
           roomId={step.roomId}
-          added={step.added}
-          onBack={() => send({ type: 'close' })}
+          done={step.done}
+          onOpen={(itemId) => send({ type: 'openItem', itemId })}
+          onBack={() => send({ type: 'back' })}
           onUndo={() => send({ type: 'undo' })}
+        />
+      )}
+      {step.at === 'search' && (
+        <SearchScreen
+          home={home}
+          query={step.query}
+          done={step.done}
+          onQuery={(query) => send({ type: 'setQuery', query })}
+          onOpen={(itemId) => send({ type: 'openItem', itemId })}
+          onCancel={() => send({ type: 'back' })}
+          onUndo={() => send({ type: 'undo' })}
+        />
+      )}
+      {step.at === 'item' && (
+        <ItemScreen
+          home={home}
+          item={state.items.find((i) => i.id === step.itemId)!}
+          onBack={() => send({ type: 'back' })}
+          onMove={() => send({ type: 'move' })}
+          onRemove={() => send({ type: 'remove' })}
         />
       )}
     </div>
