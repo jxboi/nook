@@ -98,3 +98,30 @@ test('a second finger does not take over a drag', async ({ page }) => {
   await send('touchEnd', []);
   await expect(page.getByRole('heading', { name: 'Where in the kitchen?' })).toBeVisible();
 });
+
+test('an item grabbed while gliding home stays under the finger', async ({ page }) => {
+  await holdUmbrella(page);
+  const item = page.locator('.can-drag');
+  const held = (await item.boundingBox())!;
+  // In the page, so the second grab lands well inside the 0.18 second glide.
+  const gap = await item.evaluate(async (el, { x, y }) => {
+    const fire = (type: string, clientX: number, clientY: number) =>
+      el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, clientX, clientY }));
+    const frames = async (n: number) => { for (let i = 0; i < n; i++) await new Promise(requestAnimationFrame); };
+    el.setPointerCapture = () => {};
+    fire('pointerdown', x, y);
+    fire('pointermove', x + 200, y);
+    await frames(2);
+    fire('pointerup', x + 200, y);
+    await frames(4);
+    const at = el.getBoundingClientRect();
+    const [px, py] = [at.x + at.width / 2, at.y + at.height / 2];
+    fire('pointerdown', px, py);
+    fire('pointermove', px + 5, py);
+    await frames(2);
+    const now = el.getBoundingClientRect();
+    return { glide: at.x, off: Math.abs(now.x + now.width / 2 - px - 5) };
+  }, { x: held.x + 38, y: held.y + 38 });
+  expect(gap.glide).toBeGreaterThan(held.x + 5);
+  expect(gap.off).toBeLessThan(25);
+});

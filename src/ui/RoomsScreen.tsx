@@ -20,7 +20,7 @@ const roomUnder = (e: PointerEvent) =>
 /** Tap a room, or drag the item onto it. */
 export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
   const heading = useFocusOnShow<HTMLHeadingElement>();
-  const from = useRef<{ finger: number; x: number; y: number } | null>(null);
+  const from = useRef<{ finger: number; x: number; y: number; moved: boolean } | null>(null);
   const [drag, setDrag] = useState<{ x: number; y: number; over: string | null } | null>(null);
   const drop = () => {
     from.current = null;
@@ -40,14 +40,18 @@ export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
             onPointerDown={(e) => {
               if (e.button !== 0 || from.current) return;
               e.currentTarget.setPointerCapture(e.pointerId);
-              from.current = { finger: e.pointerId, x: e.clientX, y: e.clientY };
+              // It may still be gliding home from a missed drop, so pick it up from where it is.
+              const [x, y] = getComputedStyle(e.currentTarget).translate.split(' ').map((n) => parseFloat(n) || 0);
+              from.current = { finger: e.pointerId, x: e.clientX - (x ?? 0), y: e.clientY - (y ?? 0), moved: false };
             }}
             onPointerMove={(e) => {
-              if (from.current?.finger === e.pointerId) setDrag({ x: e.clientX - from.current.x, y: e.clientY - from.current.y, over: roomUnder(e) });
+              if (from.current?.finger !== e.pointerId) return;
+              from.current.moved = true;
+              setDrag({ x: e.clientX - from.current.x, y: e.clientY - from.current.y, over: roomUnder(e) });
             }}
             onPointerUp={(e) => {
               if (from.current?.finger !== e.pointerId) return;
-              const room = drag && roomUnder(e);
+              const room = from.current.moved && roomUnder(e);
               drop();
               if (room) onChoose(room);
             }}
