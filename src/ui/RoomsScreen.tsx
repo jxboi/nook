@@ -20,7 +20,7 @@ const roomUnder = (e: PointerEvent) =>
 /** Tap a room, or drag the item onto it. */
 export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
   const heading = useFocusOnShow<HTMLHeadingElement>();
-  const from = useRef<{ x: number; y: number } | null>(null);
+  const from = useRef<{ finger: number; x: number; y: number } | null>(null);
   const [drag, setDrag] = useState<{ x: number; y: number; over: string | null } | null>(null);
   const drop = () => {
     from.current = null;
@@ -38,19 +38,20 @@ export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
             className="held can-drag"
             style={drag ? { translate: `${drag.x}px ${drag.y}px`, scale: 1.1 } : undefined}
             onPointerDown={(e) => {
-              if (e.button !== 0 || !e.isPrimary) return;
+              if (e.button !== 0 || from.current) return;
               e.currentTarget.setPointerCapture(e.pointerId);
-              from.current = { x: e.clientX, y: e.clientY };
+              from.current = { finger: e.pointerId, x: e.clientX, y: e.clientY };
             }}
             onPointerMove={(e) => {
-              if (from.current) setDrag({ x: e.clientX - from.current.x, y: e.clientY - from.current.y, over: roomUnder(e) });
+              if (from.current?.finger === e.pointerId) setDrag({ x: e.clientX - from.current.x, y: e.clientY - from.current.y, over: roomUnder(e) });
             }}
             onPointerUp={(e) => {
-              const room = from.current && roomUnder(e);
+              if (from.current?.finger !== e.pointerId) return;
+              const room = drag && roomUnder(e);
               drop();
               if (room) onChoose(room);
             }}
-            onPointerCancel={drop}
+            onPointerCancel={(e) => from.current?.finger === e.pointerId && drop()}
           >
             <Sticker drawing={draft.drawing} />
           </div>

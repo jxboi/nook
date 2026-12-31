@@ -78,3 +78,23 @@ test('a double tap on Something else keeps focus in the name box', async ({ page
   await page.waitForTimeout(100);
   await expect(page.getByRole('textbox', { name: 'Name' })).toBeFocused();
 });
+
+test('a second finger does not take over a drag', async ({ page }) => {
+  await holdUmbrella(page);
+  const held = (await page.locator('.can-drag').boundingBox())!;
+  const room = (await page.getByRole('button', { name: 'Kitchen' }).boundingBox())!;
+  const touch = await page.context().newCDPSession(page);
+  const first = { x: held.x + 30, y: held.y + 40, id: 1 };
+  const second = { x: held.x + 50, y: held.y + 40, id: 2 };
+  const onRoom = { x: room.x + 60, y: room.y + 60 };
+  const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', touchPoints: object[]) =>
+    touch.send('Input.dispatchTouchEvent', { type, touchPoints: touchPoints as [] });
+  await send('touchStart', [first]);
+  await send('touchStart', [first, second]);
+  await send('touchMove', [first, { ...second, ...onRoom }]);
+  await send('touchEnd', [first]);
+  await expect(page.getByRole('heading', { name: 'Which room?' })).toBeVisible();
+  await send('touchMove', [{ ...first, ...onRoom }]);
+  await send('touchEnd', []);
+  await expect(page.getByRole('heading', { name: 'Where in the kitchen?' })).toBeVisible();
+});
