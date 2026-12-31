@@ -24,7 +24,7 @@ export function HomeScreen({ home, kept, onAdd, onOpen, onSearch }: Props) {
           <Icon name="find" />
           Find something
         </button>
-        {!kept && <p className="warning" role="alert">This phone could not save your last change. It will be lost when you close Nook.</p>}
+        {!kept && <p className="warning" role="alert">Your last change could not be saved. Closing Nook will lose it.</p>}
         <ul className="rooms">
           {home.rooms.map((room) => (
             <li key={room.id}>

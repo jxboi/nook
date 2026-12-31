@@ -43,7 +43,7 @@ flowchart TD
 - A thing opened from a room or from search returns there, with the search still filled in and the list where it was.
 - Move asks the same room and spot questions, keeps the same record and shows the new room. Undo returns to the item in its old place. Cancel changes nothing.
 - Remove happens at once, stays on the same room or search, and offers Undo there. Undo ends when the person leaves that screen.
-- Every change is kept in this browser's own storage, on this device only, as names, drawings and places. Nothing is sent. If the browser refuses, Home says the change will be lost. Two open tabs do not merge: the last one to change wins.
+- Every change is kept in this browser's own storage, on this device only, as names, drawings and places. Nothing is sent. If the browser refuses, the Undo bar says "Could not save" and Home says the change will be lost. Two open tabs do not merge: the last one to change wins.
 
 ## Example decisions
 

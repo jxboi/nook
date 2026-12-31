@@ -122,6 +122,7 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
           home={home}
           roomId={step.roomId}
           done={step.done}
+          kept={kept}
           scroll={step.scroll}
           onOpen={(itemId, scroll) => send({ type: 'openItem', itemId, scroll })}
           onBack={() => send({ type: 'back' })}
@@ -133,6 +134,7 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
           home={home}
           query={step.query}
           done={step.done}
+          kept={kept}
           scroll={step.scroll}
           onQuery={(query) => send({ type: 'setQuery', query })}
           onOpen={(itemId, scroll) => send({ type: 'openItem', itemId, scroll })}

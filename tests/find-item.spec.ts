@@ -109,8 +109,9 @@ test('keeps a new thing after a reload, and says when it cannot', async ({ page 
   await tap(page, 'Kitchen');
   await tap(page, 'Teal umbrella');
   await tap(page, 'Remove');
+  await expect(page.getByRole('status')).toContainText('Could not save');
   await tap(page, 'Back to home');
-  await expect(page.getByRole('alert')).toContainText('could not save');
+  await expect(page.getByRole('alert')).toContainText('could not be saved');
 });
 
 test('opens and adds when the browser blocks site data', async ({ page }) => {

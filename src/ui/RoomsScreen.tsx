@@ -28,7 +28,7 @@ export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
 
   return (
     <main className="screen">
-      <header className="over">
+      <header>
         <button className="round" onClick={onCancel} aria-label="Cancel">
           <Icon name="close" />
         </button>

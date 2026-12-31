@@ -11,6 +11,8 @@ interface Props {
   home: Home;
   query: string;
   done: Done | null;
+  /** False when the phone refused to keep the latest change. */
+  kept: boolean;
   scroll: number;
   onQuery: (query: string) => void;
   onOpen: (itemId: string, scroll: number) => void;
@@ -18,7 +20,7 @@ interface Props {
   onUndo: () => void;
 }
 
-export function SearchScreen({ home, query, done, scroll, onQuery, onOpen, onCancel, onUndo }: Props) {
+export function SearchScreen({ home, query, done, kept, scroll, onQuery, onOpen, onCancel, onUndo }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const box = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -71,7 +73,7 @@ export function SearchScreen({ home, query, done, scroll, onQuery, onOpen, onCan
           </ul>
         )}
       </div>
-      {done && <UndoBar done={done} onUndo={onUndo} />}
+      {done && <UndoBar done={done} kept={kept} onUndo={onUndo} />}
     </main>
   );
 }

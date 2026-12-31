@@ -10,13 +10,15 @@ interface Props {
   home: Home;
   roomId: string;
   done: Done | null;
+  /** False when the phone refused to keep the latest change. */
+  kept: boolean;
   scroll: number;
   onOpen: (itemId: string, scroll: number) => void;
   onBack: () => void;
   onUndo: () => void;
 }
 
-export function RoomScreen({ home, roomId, done, scroll, onOpen, onBack, onUndo }: Props) {
+export function RoomScreen({ home, roomId, done, kept, scroll, onOpen, onBack, onUndo }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const changed = useRef<HTMLLIElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -59,7 +61,7 @@ export function RoomScreen({ home, roomId, done, scroll, onOpen, onBack, onUndo 
           </section>
         ))}
       </div>
-      {done && <UndoBar done={done} onUndo={onUndo} />}
+      {done && <UndoBar done={done} kept={kept} onUndo={onUndo} />}
     </main>
   );
 }
