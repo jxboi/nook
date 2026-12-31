@@ -2,17 +2,19 @@
 
 ## Current state
 
-Project foundation prepared. No application or mockups have been built. Build gate is DESIGN: settle visually important choices with interactive mockups first. Nothing is marked passing.
+Project foundation prepared. No application has been built. Three interactive mockups (Open house, Sticker album, Plain words) are ready to compare in `docs/mockups/play/`; none is approved. Build gate is DESIGN: settle visually important choices with interactive mockups first. Nothing is marked passing.
 
 ## Open decisions
 
-- See design options for a home and the capture-to-placement journey, then choose the visual direction.
+- Choose a visual direction from the three mockups, or name the parts to combine. `design-first-slice` stays failing until then.
 - Compare one-item and live scan on actual use; choose default after evidence.
 - Decide whether to retain an item thumbnail, with clear privacy controls. No raw video retention.
 - Choose first-slice implementation stack, hosting, provider and budget when needed. No key or paid request is needed for the fake reader.
 - Future household membership and sharing details are parked.
 
 ## Verification gaps
+
+The mockups were run in desktop Chromium at 390×844 and 320×568 by their builder, not on a physical phone, with a screen reader or by an independent reviewer.
 
 Project agent configuration can be inspected locally. Actual cross-model dispatch, live API bills, physical phone behavior and customer usefulness are unverified. Record the actual model IDs and observed results when tested.
 
