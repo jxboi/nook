@@ -35,7 +35,7 @@ export function RoomsScreen({ home, draft, onChoose, onCancel }: Props) {
         </button>
         <div className="holding">
           <div
-            className="held can-drag"
+            className={drag ? 'held can-drag dragging' : 'held can-drag'}
             style={drag ? { translate: `${drag.x}px ${drag.y}px`, scale: 1.1 } : undefined}
             onPointerDown={(e) => {
               if (e.button !== 0 || from.current) return;

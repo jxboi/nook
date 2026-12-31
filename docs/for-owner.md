@@ -13,7 +13,7 @@ Adding one item and putting it away work in the app with sample data, a pretend 
 
 ## Verification gaps
 
-`add-one` passed an independent check at revision a500c0b in desktop Chromium at 390×844 and 320×568, and a design review whose one required fix (long names) was made. Known and minor: double-tapping "Something else" loses focus from the name box, and a very long word can split without a hyphen. Not tested: a physical phone and its keyboard, Safari, Firefox, or a screen reader.
+`add-one` and `place-item` each passed an independent check in desktop Chromium at 390×844 and 320×568, and a design review whose required fixes (item names) were made. Known and minor: a very long word can split across lines on the smallest phones. Not tested: a physical phone and its keyboard, Safari, Firefox, or a screen reader. Worth trying on a real phone: tap a room straight after flicking an item quickly, because Chromium sometimes ignored that first tap.
 
 An independent verifier tested the first-round Sticker album mockup, not the simpler one, in desktop Chromium at 390×844 and 320×568 and passed `design-first-slice` at revision 9e68dac. Not tested: a physical phone, its on-screen keyboard, a screen reader, or a real first-time user. For the real app: keep Undo available after moving to another screen (a slow second tap on Remove can lose it in the mockup).
 

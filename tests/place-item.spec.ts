@@ -59,7 +59,7 @@ test('drags the item to a room, and a missed drop does nothing', async ({ page }
   await drag(held.x + 150, held.y + 20);
   await page.mouse.up();
   await expect(page.getByRole('heading', { name: 'Which room?' })).toBeVisible();
-  expect(await page.locator('.can-drag').boundingBox()).toEqual(held);
+  await expect.poll(() => page.locator('.can-drag').boundingBox()).toEqual(held);
   await drag(room.x + 60, room.y + 60);
   await expect(page.getByRole('button', { name: 'Bedroom' })).toHaveClass(/is-over/);
   await page.mouse.up();
