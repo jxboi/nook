@@ -39,6 +39,7 @@ The approved direction is **Sticker album** (see `docs/mockups/`):
 - Blue `#2f49d8` frames the app and marks the main action; ink is `#14194a`. The typeface is Rubik.
 - Find and add stay at the bottom, within thumb reach.
 - Putting away is one step: drag the sticker to a place, or tap it, from one list of every place grouped by room, then confirm. Holding a sticker near the list's edge scrolls it.
+- A double tap never acts twice: a new screen ignores taps for its first half second.
 - A saved sticker lands in its room with a short press-down motion, and undo is offered.
 
 Known risks to watch: places are only names, and the one list gets long as a home grows.

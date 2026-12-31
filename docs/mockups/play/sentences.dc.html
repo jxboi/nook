@@ -14,7 +14,7 @@
 .app{position:relative;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);background:var(--bg);font:500 17px/1.35 var(--font);max-width:480px;margin:0 auto}
 .screen{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
 button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;min-height:44px}button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}h1:focus{outline:none}h1,h2,p{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}h1:focus,.note:focus{outline:none}h1,h2,p{margin:0}
 h1{font-size:26px;line-height:1.12;font-weight:700;text-wrap:balance}
 header{display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:64px;flex:none}header h1{font-size:20px;flex:1}
 .ib{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%}.ico{width:24px;height:24px;display:block}
@@ -130,13 +130,22 @@ class Component extends DCLogic {
   componentDidUpdate() {
     if ((this.was || 'home') !== this.state.screen) {
       this.was = this.state.screen;
-      const el = document.querySelector('[data-focus]');
+      const el = document.querySelector('.note') || document.querySelector('[data-focus]');
       if (el) el.focus({ preventScroll: true });
       this.arrived && this.arrived();
+    } else if (this.state.editing && !this.wasEditing) {
+      const box = document.querySelector('#name');
+      if (box) box.focus();
     }
+    this.wasEditing = this.state.editing;
   }
   componentWillUnmount() { this.stopDrag && this.stopDrag(); }
-  go(screen, more) { this.setState({ screen, note: null, editing: false, drag: null, over: null, ask: null, settled: false, ...more }); }
+  // The second tap of a double tap must not act on the screen that just appeared.
+  go(screen, more) {
+    if (Date.now() < (this.settled || 0)) return;
+    this.settled = Date.now() + 500;
+    this.setState({ screen, note: null, editing: false, drag: null, over: null, ask: null, settled: false, ...more });
+  }
   startAdd() { this.go('capture', { draft: null, room: null, at: null }); }
   shoot() { this.go(CHECK_SCREEN, { draft: { ...SEEN[this.state.seen], name: SEEN[this.state.seen].sure ? SEEN[this.state.seen].name : '' }, room: null, at: null }); }
   startMove(it) { this.go(PLACE_SCREEN, { draft: { ...it, sure: true, options: [it.name] }, room: null, at: null }); }
