@@ -17,6 +17,6 @@ npx playwright install chromium   # once, for the browser tests
 npm run test:e2e    # the real app at 390x844 and 320x568
 ```
 
-Add `?reader=slow` or `?reader=fail` to the address to see a slow or failed recognition.
+Add `?reader=slow` or `?reader=fail` to the address to see a slow or failed recognition, or `?scene=charger` (unsure), `?scene=tape` or `?scene=empty` to change what the pretend camera sees first.
 
 No real household photos, secrets or paid APIs are needed to run or test it.

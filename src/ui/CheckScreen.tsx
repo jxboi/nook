@@ -10,58 +10,65 @@ interface Props {
   editing: boolean;
   onEdit: () => void;
   onName: (name: string) => void;
-  onRetry: () => void;
-  onSkip: () => void;
+  onBack: () => void;
   onKeep: () => void;
 }
 
-export function CheckScreen({ candidate, name, editing, onEdit, onName, onRetry, onSkip, onKeep }: Props) {
+export function CheckScreen({ candidate, name, editing, onEdit, onName, onBack, onKeep }: Props) {
   const heading = useFocusOnShow<HTMLHeadingElement>();
   const box = useRef<HTMLInputElement>(null);
+  const blank = !name.trim();
+  const asking = blank && !editing;
+  const wasAsking = useRef(asking);
   useEffect(() => {
     if (editing) box.current?.focus();
-  }, [editing]);
+    // The tapped answer has gone, so move to the name it became.
+    else if (wasAsking.current && !asking) heading.current?.focus({ preventScroll: true });
+    wasAsking.current = asking;
+  }, [editing, asking, heading]);
 
-  const sure = candidate.name !== null;
-  const blank = !name.trim();
   return (
     <main className="screen check">
       <header>
-        <button className="round" onClick={onSkip} aria-label="Skip this">
-          <Icon name="close" />
+        <button className="round" onClick={onBack} aria-label="Back to camera">
+          <Icon name="back" />
         </button>
       </header>
-      <div className="big">
+      <div className="hero">
         <Sticker drawing={candidate.drawing} />
       </div>
       <form
-        className="panel"
+        className="foot"
         onSubmit={(e) => {
           e.preventDefault();
           if (!blank) onKeep();
         }}
       >
-        <h1 tabIndex={-1} ref={heading}>{sure ? name.trim() || candidate.name : 'Not sure. Is it one of these?'}</h1>
-        {sure && !editing && (
-          <button type="button" className="quiet" onClick={onEdit}>Change the name</button>
-        )}
-        {!sure && (
-          <div className="options">
-            {candidate.maybe.map((option) => (
-              <button key={option} type="button" aria-pressed={option === name} onClick={() => onName(option)}>{option}</button>
-            ))}
+        {editing ? (
+          <>
+            <h1 className="visually-hidden">Change the name</h1>
+            <input ref={box} aria-label="Name" placeholder="Name" value={name} maxLength={60} autoComplete="off" enterKeyHint="done" onChange={(e) => onName(e.target.value)} />
+          </>
+        ) : (
+          <div className="title">
+            <h1 tabIndex={-1} ref={heading}>{asking ? 'What is this?' : name}</h1>
+            {!asking && (
+              <button type="button" className="round" onClick={onEdit} aria-label="Change the name">
+                <Icon name="edit" />
+              </button>
+            )}
           </div>
         )}
-        {(!sure || editing) && (
-          <label className="name">
-            What is it?
-            <input ref={box} value={name} maxLength={60} autoComplete="off" enterKeyHint="done" onChange={(e) => onName(e.target.value)} />
-          </label>
-        )}
-        <div className="row">
-          <button type="button" className="quiet" onClick={onRetry}>Try again</button>
+        {asking ? (
+          <div className="answers">
+            {candidate.maybe.map((option) => (
+              <button key={option} type="button" onClick={() => onName(option)}>{option}</button>
+            ))}
+            <button type="button" onClick={onEdit}>Something else</button>
+          </div>
+        ) : (
           <button type="submit" className="main" disabled={blank}>Add it</button>
-        </div>
+        )}
       </form>
     </main>
   );

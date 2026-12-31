@@ -2,7 +2,7 @@
 
 ## Current state
 
-Project foundation prepared. Adding one item works in the app with sample data, a pretend camera and a scripted reader. You chose the Sticker album direction; its approved screens are in `docs/mockups/approved/`. You then found that look messy, too busy and not polished, so building is paused while you look at a simpler redesign (`docs/mockups/play/calm.dc.html`). It has not been approved or independently verified. The build gate is GO for the first slice, but no screen should be built in the old look. Nothing is marked passing unless `features.json` says so.
+Adding one item works in the app with sample data, a pretend camera and a scripted reader, in the simpler look you called "Much better". Search, opening a room and putting things away are not built yet, so those parts exist only in the mockup (`docs/mockups/play/calm.dc.html`). The build gate is GO for the first slice. Nothing is marked passing unless `features.json` says so.
 
 ## Open decisions
 
@@ -13,7 +13,7 @@ Project foundation prepared. Adding one item works in the app with sample data, 
 
 ## Verification gaps
 
-An independent verifier tested the Sticker album mockup in desktop Chromium at 390×844 and 320×568 and passed `design-first-slice` at revision 9e68dac. Not tested: a physical phone, its on-screen keyboard, a screen reader, or a real first-time user. For the real app: keep Undo available after moving to another screen (a slow second tap on Remove can lose it in the mockup).
+An independent verifier tested the first-round Sticker album mockup, not the simpler one, in desktop Chromium at 390×844 and 320×568 and passed `design-first-slice` at revision 9e68dac. Not tested: a physical phone, its on-screen keyboard, a screen reader, or a real first-time user. For the real app: keep Undo available after moving to another screen (a slow second tap on Remove can lose it in the mockup).
 
 Project agent configuration can be inspected locally. Actual cross-model dispatch, live API bills, physical phone behavior and customer usefulness are unverified. Record the actual model IDs and observed results when tested.
 

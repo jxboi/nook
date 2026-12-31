@@ -3,6 +3,8 @@ import type { Home, Item } from '../catalogue/types';
 import { Icon } from './Icon';
 import { Sticker } from './Sticker';
 
+const SHOWN_IN_ROOM = 4;
+
 interface Props {
   home: Home;
   lastAdded: Item | null;
@@ -11,67 +13,62 @@ interface Props {
 }
 
 export function HomeScreen({ home, lastAdded, onAdd, onUndo }: Props) {
-  const note = useRef<HTMLDivElement>(null);
+  const note = useRef<HTMLParagraphElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => (note.current ?? heading.current)?.focus({ preventScroll: true }), [lastAdded]);
 
   const unplaced = home.items.filter((i) => i.placeId === null);
-  const placeName = new Map(home.places.map((p) => [p.id, p]));
+  const roomOf = new Map(home.places.map((p) => [p.id, p.roomId]));
 
   return (
     <main className="screen">
-      <h1 className="visually-hidden" tabIndex={-1} ref={heading}>My home</h1>
-      <div className="scroll wall-list">
-        {unplaced.length > 0 && <Band title="Not put away yet" colour="#fff" items={unplaced} newId={lastAdded?.id} />}
-        {home.rooms.map((room) => (
-          <Band
-            key={room.id}
-            title={room.name}
-            colour={room.colour}
-            items={home.items.filter((i) => i.placeId && placeName.get(i.placeId)?.roomId === room.id)}
-            where={(i) => placeName.get(i.placeId!)?.name}
-          />
-        ))}
-        <p className="sample">Sample home</p>
+      <header>
+        <h1 tabIndex={-1} ref={heading}>Home</h1>
+      </header>
+      <div className="scroll">
+        {unplaced.length > 0 && (
+          <section className="unplaced" aria-labelledby="unplaced">
+            <div className="unplaced-top">
+              <h2 id="unplaced">Not put away yet</h2>
+              {lastAdded && (
+                <>
+                  <p className="visually-hidden" role="status" tabIndex={-1} ref={note}>{lastAdded.name} added</p>
+                  <button onClick={onUndo}>Undo</button>
+                </>
+              )}
+            </div>
+            <ul className="shelf">
+              {unplaced.map((item) => (
+                <li key={item.id} className={item.id === lastAdded?.id ? 'thing is-new' : 'thing'}>
+                  <Sticker drawing={item.drawing} />
+                  {item.name}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <ul className="rooms">
+          {home.rooms.map((room) => {
+            const items = home.items.filter((i) => i.placeId && roomOf.get(i.placeId) === room.id);
+            return (
+              <li key={room.id}>
+                <div
+                  className={items.length === 1 ? 'pic solo' : 'pic'}
+                  role="img"
+                  aria-label={items.map((i) => i.name).join(', ') || 'Empty'}
+                >
+                  {items.slice(-SHOWN_IN_ROOM).map((i) => <Sticker key={i.id} drawing={i.drawing} />)}
+                </div>
+                <h2>{room.name}</h2>
+              </li>
+            );
+          })}
+        </ul>
       </div>
-      {lastAdded && (
-        <div className="note" role="status" tabIndex={-1} ref={note}>
-          <span>{lastAdded.name} added</span>
-          <button onClick={onUndo}>Undo</button>
-        </div>
-      )}
-      <div className="bar">
-        <button className="main add" onClick={onAdd}>
-          <Icon name="camera" />
-          Add something
-        </button>
-      </div>
+      <button className="main add" onClick={onAdd}>
+        <Icon name="add" />
+        Add
+      </button>
     </main>
-  );
-}
-
-interface BandProps {
-  title: string;
-  colour: string;
-  items: Item[];
-  newId?: string;
-  where?: (item: Item) => string | undefined;
-}
-
-function Band({ title, colour, items, newId, where }: BandProps) {
-  if (!items.length) return null;
-  return (
-    <section className="band" style={{ background: colour }} aria-label={title}>
-      <h2>{title}</h2>
-      <ul className="wall">
-        {items.map((item) => (
-          <li key={item.id} className={item.id === newId ? 'sticker is-new' : 'sticker'}>
-            <Sticker drawing={item.drawing} />
-            <span className="sticker-name">{item.name}</span>
-            {where && <span className="sticker-place">{where(item)}</span>}
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

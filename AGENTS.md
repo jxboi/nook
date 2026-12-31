@@ -4,7 +4,7 @@ A phone-first, visual home catalogue: know what you own and where it is.
 
 ## Build status: GO
 
-The owner approved the Sticker album direction and the start of the first slice on 2026-12-31. Build only the scope in `docs/first-slice.md`, one feature at a time. The owner can change the gate back to DESIGN.
+The owner approved starting the first slice on 2026-12-31, and then preferred the simpler second look (`docs/mockups/play/calm.dc.html`) over Sticker album. Build only the scope in `docs/first-slice.md`, one feature at a time. The owner can change the gate back to DESIGN.
 
 ## Read before working
 

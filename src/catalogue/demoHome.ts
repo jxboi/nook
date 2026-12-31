@@ -3,14 +3,14 @@ import type { Home } from './types';
 /** Invented sample data. Never put a real home here. */
 export const demoHome: Home = {
   rooms: [
-    { id: 'kitchen', name: 'Kitchen', colour: '#ffd52e' },
-    { id: 'bedroom', name: 'Bedroom', colour: '#ff8f68' },
-    { id: 'living', name: 'Living room', colour: '#7fd6c2' },
-    { id: 'store', name: 'Storeroom', colour: '#aebcff' },
+    { id: 'kitchen', name: 'Kitchen' },
+    { id: 'bedroom', name: 'Bedroom' },
+    { id: 'living', name: 'Living room' },
+    { id: 'store', name: 'Storeroom' },
   ],
   places: [
     { id: 'kitchen/second', roomId: 'kitchen', name: 'Second drawer' },
-    { id: 'bedroom/wardrobe/top', roomId: 'bedroom', name: 'Wardrobe \u2192 Top shelf' },
+    { id: 'bedroom/wardrobe/top', roomId: 'bedroom', name: 'Wardrobe, top shelf' },
     { id: 'bedroom/bedside', roomId: 'bedroom', name: 'Bedside table' },
     { id: 'living/stand', roomId: 'living', name: 'TV stand' },
     { id: 'store/box', roomId: 'store', name: 'Blue box' },

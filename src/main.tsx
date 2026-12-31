@@ -1,16 +1,18 @@
-import '@fontsource-variable/rubik';
+import '@fontsource-variable/figtree';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createFakeReader } from './reader/fakeReader';
+import { createFakeReader, scenes } from './reader/fakeReader';
 import { App } from './ui/App';
 import './ui/styles.css';
 
-// For trying the unhappy paths by hand and in tests: ?reader=fail or ?reader=slow
-const mode = new URLSearchParams(location.search).get('reader');
+// For trying other paths by hand and in tests: ?reader=fail or slow, and ?scene=charger, tape or empty
+const asked = new URLSearchParams(location.search);
+const mode = asked.get('reader');
+const firstScene = Math.max(0, scenes.findIndex((s) => s.id === asked.get('scene')));
 const reader = createFakeReader({ fails: mode === 'fail', delay: mode === 'slow' ? 4000 : 700 });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App reader={reader} />
+    <App reader={reader} firstScene={firstScene} />
   </StrictMode>,
 );

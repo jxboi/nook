@@ -15,7 +15,7 @@
 
 ## 2026-12-31 — visual direction
 
-- Owner chose **Sticker album** from three interactive mockups (Open house, Sticker album, Plain words). Approved screens: `docs/mockups/approved/`; look and interaction rules: `docs/design.md`.
+- Owner chose **Sticker album** from three interactive mockups (Open house, Sticker album, Plain words). Its screens: `docs/mockups/first-round/`; look and interaction rules: `docs/design.md`.
 - This settles the look and the add, place and find journey. Still open: item photo versus sticker only, first opening, live scan, room and place editing, and how the place list scales.
 - The owner then approved starting the first slice, so the build gate is GO.
 
@@ -30,3 +30,9 @@
 
 - After using the mockups, the owner said the designs are messy, have too many things happening, and are not simple or polished enough: graphics, rooms, menus and search, not only the actions.
 - Building is paused. A simpler redesign, `docs/mockups/play/calm.dc.html`, is proposed and **not yet approved**. Do not extend the Sticker album look meanwhile. The rules and reader code already built do not depend on the look.
+
+## 2026-12-31 — simpler look
+
+- The owner's reply to the simpler redesign was "Much better", with nothing named as still off. Read as a yes to the direction, so building resumed in that look. Details can still change.
+- Typeface is now Figtree. Drawings live in the page itself, because their shading may not load from a separate file on every phone browser.
+- After adding, Undo sits beside Not put away yet instead of in a floating bar, so it never covers the rooms on a small phone.

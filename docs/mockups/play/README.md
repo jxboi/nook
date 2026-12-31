@@ -1,8 +1,8 @@
 # Interactive prototypes
 
-Three directions made for `design-first-slice`. **Sticker album was chosen** on 2026-12-31; Open house and Plain words are kept only as a record. Fictional items, a pretend camera and a scripted recogniser; nothing is stored, sent or photographed. Mockups only: do not ship or extend them as the app.
+The current look is **`calm.dc.html`**, the second round. The three first-round directions below are kept only as a record. Fictional items, a pretend camera and a scripted recogniser; nothing is stored, sent or photographed. Mockups only: do not ship or extend them as the app.
 
-**Second round, waiting for the owner:** `calm.dc.html`. The owner found the first round messy, too busy and unpolished, so this is a simpler redesign of every screen: rooms as four quiet cards, one accent colour, redrawn items, plain search list, and placing in two short steps (room, then spot).
+**Second round, current:** `calm.dc.html`, which the owner called "Much better" on 2026-12-31. The owner found the first round messy, too busy and unpolished, so this is a simpler redesign of every screen: rooms as four quiet cards, one accent colour, redrawn items, plain search list, and placing in two short steps (room, then spot).
 
 Open a file in a browser at phone size (no build or server needed). Fonts load from Google Fonts, with fallbacks offline.
 

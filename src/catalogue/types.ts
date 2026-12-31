@@ -1,4 +1,4 @@
-/** Names of the drawings in public/stickers.svg. */
+/** Names of the drawings in src/ui/drawings.svg. */
 export type Drawing =
   | 'spoon' | 'corkscrew' | 'mug' | 'backpack' | 'stove' | 'torch'
   | 'peg' | 'tv' | 'umbrella' | 'charger' | 'tape';
@@ -13,7 +13,6 @@ export interface Place {
 export interface Room {
   id: string;
   name: string;
-  colour: string;
 }
 
 export interface Item {

@@ -6,15 +6,15 @@ import type { Reader } from '../reader/types';
 import { CameraScreen } from './CameraScreen';
 import { CheckScreen } from './CheckScreen';
 import { HomeScreen } from './HomeScreen';
-import { StickerEdge } from './Sticker';
+import { Drawings } from './Sticker';
 
 const SETTLE_MS = 400;
 /** The camera and "looking" are one screen to the person. */
 const screenOf = (state: State) => (state.step.at === 'looking' ? 'camera' : state.step.at);
 
-export function App({ reader }: { reader: Reader<Scene> }) {
+export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene: number }) {
   const [state, send] = useReducer(reduce, demoHome.items, start);
-  const [sceneIndex, setSceneIndex] = useState(0);
+  const [sceneIndex, setSceneIndex] = useState(firstScene);
   const scene = scenes[sceneIndex % scenes.length]!;
   const { step } = state;
 
@@ -43,7 +43,7 @@ export function App({ reader }: { reader: Reader<Scene> }) {
 
   return (
     <div className="app" onClickCapture={ignoreEarlyTaps}>
-      <StickerEdge />
+      <Drawings />
       {step.at === 'home' && (
         <HomeScreen
           home={{ ...demoHome, items: state.items }}
@@ -57,11 +57,10 @@ export function App({ reader }: { reader: Reader<Scene> }) {
           drawing={scene.drawing}
           looking={step.at === 'looking'}
           problem={step.at === 'camera' ? step.problem : null}
-          onShoot={() => send({ type: 'shoot' })}
-          onOther={() => {
-            shown.current.since = performance.now();
-            setSceneIndex((i) => i + 1);
-            send({ type: 'openCamera' });
+          onShoot={() => {
+            // The person was told to try a different view, so the pretend camera now has one.
+            if (step.at === 'camera' && step.problem === 'nothing') setSceneIndex((i) => i + 1);
+            send({ type: 'shoot' });
           }}
           onClose={() => send({ type: 'close' })}
         />
@@ -73,8 +72,7 @@ export function App({ reader }: { reader: Reader<Scene> }) {
           editing={step.editing}
           onEdit={() => send({ type: 'editName' })}
           onName={(name) => send({ type: 'setName', name })}
-          onRetry={() => send({ type: 'openCamera' })}
-          onSkip={() => send({ type: 'close' })}
+          onBack={() => send({ type: 'openCamera' })}
           onKeep={() => {
             send({ type: 'keep', id: crypto.randomUUID() });
             setSceneIndex((i) => i + 1);
