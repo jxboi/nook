@@ -2,19 +2,20 @@
 
 ## Current state
 
-Project foundation prepared. No application has been built. You chose the Sticker album direction; its approved screens are in `docs/mockups/approved/`. Build gate is still DESIGN: say GO to start building the first slice. Nothing is marked passing unless `features.json` says so.
+Adding one item works in the app with sample data, a pretend camera and a scripted reader, in the simpler look you called "Much better". Search, opening a room and putting things away are not built yet, so those parts exist only in the mockup (`docs/mockups/play/calm.dc.html`). The build gate is GO for the first slice. Nothing is marked passing unless `features.json` says so.
 
 ## Open decisions
 
-- Say whether to start building the first slice (changes the gate in AGENTS.md to GO).
 - Compare one-item and live scan on actual use; choose default after evidence.
 - Decide whether to retain an item thumbnail, with clear privacy controls. No raw video retention.
-- Choose first-slice implementation stack, hosting, provider and budget when needed. No key or paid request is needed for the fake reader.
+- Choose hosting, recognition provider and budget when needed. No key or paid request is needed for the fake reader.
 - Future household membership and sharing details are parked.
 
 ## Verification gaps
 
-An independent verifier tested the Sticker album mockup in desktop Chromium at 390×844 and 320×568 and passed `design-first-slice` at revision 9e68dac. Not tested: a physical phone, its on-screen keyboard, a screen reader, or a real first-time user. For the real app: keep Undo available after moving to another screen (a slow second tap on Remove can lose it in the mockup).
+`add-one` passed an independent check at revision a500c0b in desktop Chromium at 390×844 and 320×568, and a design review whose one required fix (long names) was made. Known and minor: double-tapping "Something else" loses focus from the name box, and a very long word can split without a hyphen. Not tested: a physical phone and its keyboard, Safari, Firefox, or a screen reader.
+
+An independent verifier tested the first-round Sticker album mockup, not the simpler one, in desktop Chromium at 390×844 and 320×568 and passed `design-first-slice` at revision 9e68dac. Not tested: a physical phone, its on-screen keyboard, a screen reader, or a real first-time user. For the real app: keep Undo available after moving to another screen (a slow second tap on Remove can lose it in the mockup).
 
 Project agent configuration can be inspected locally. Actual cross-model dispatch, live API bills, physical phone behavior and customer usefulness are unverified. Record the actual model IDs and observed results when tested.
 

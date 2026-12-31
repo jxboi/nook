@@ -2,9 +2,9 @@
 
 A phone-first, visual home catalogue: know what you own and where it is.
 
-## Build status: DESIGN
+## Build status: GO
 
-Explore mockups and agree the first visual direction. Do not begin full production implementation until the owner approves the design or explicitly requests a bounded prototype. The owner can change the gate to GO.
+The owner approved starting the first slice on 2026-12-31, and then preferred the simpler second look (`docs/mockups/play/calm.dc.html`) over Sticker album. Build only the scope in `docs/first-slice.md`, one feature at a time. The owner can change the gate back to DESIGN.
 
 ## Read before working
 

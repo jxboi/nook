@@ -28,21 +28,22 @@ How Nook looks, reads and moves. The judge uses these rules and, once approved, 
 | Search | Find an item and its location |
 | Item | Identify the specific object, move or remove it |
 
-This list is a starting point, not a mandated navigation structure. Combine steps if a prototype demonstrates less friction. The Sticker album direction is approved; its screens are the reference for add, recognition, put away, search and item. First opening and live scan are not designed yet.
+This list is a starting point, not a mandated navigation structure. Combine steps if a prototype demonstrates less friction. The second-round screens are the reference for add, recognition, put away, room, search and item. First opening and live scan are not designed yet.
 
 ## Visual identity
 
-The approved direction is **Sticker album** (see `docs/mockups/`):
+The current look is the simpler second round (`docs/mockups/play/calm.dc.html`, pictures in `docs/mockups/current/`):
 
-- Every item is a die-cut sticker: a flat drawing with a white outline and a small shadow, slightly tilted. Things come first; the home is a wall of stickers grouped by room.
-- Each room owns one flat colour, used wherever that room appears: Kitchen `#ffd52e`, Bedroom `#ff8f68`, Living room `#7fd6c2`, Storeroom `#aebcff`. The room's name is always written too, so colour never carries meaning alone.
-- Blue `#2f49d8` frames the app and marks the main action; ink is `#14194a`. The typeface is Rubik.
-- Find and add stay at the bottom, within thumb reach.
-- Putting away is one step: drag the sticker to a place, or tap it, from one list of every place grouped by room, then confirm. Holding a sticker near the list's edge scrolls it.
+- A plain light page `#f1f2f4`, white cards, ink `#1a1d21`, softer text `#666c75`. Blue `#2f5fd0` is the only accent and marks the main action. The items supply the rest of the colour. The typeface is Figtree.
+- Items are redrawn in one style: soft shading, a thin white cut edge and a small shadow, always upright and never tilted.
+- Home is a search bar, one card per room showing up to four things, and Add. Room, place and item detail appears only when opened.
+- Search is a plain list: picture, name, where it is.
+- Putting away is two short steps, room then spot. Tap or drag to a room.
+- One question or action per screen, and no helper text a person can do without.
 - A double tap never acts twice: a new screen ignores taps for a moment after it appears.
-- A saved sticker lands in its room with a short press-down motion, and undo is offered.
+- A saved item settles into place with a short motion, and undo is offered.
 
-Known risks to watch: places are only names, and the one list gets long as a home grows.
+Known risks to watch: how the cards work with many rooms, and two identical items look the same in lists.
 
 Do not copy Basket Buddy's pink palette, mascot, grocery assets or rewards automatically. Show new screens in phone-sized interactive mockups using fictional objects before building them.
 
@@ -65,5 +66,6 @@ Present what it recognises first. Let the person update a name or count, skip an
 ## Tried and dropped
 
 - 2026-12-31: Open house (rooms you can see into) and Plain words (the home as sentences) were not chosen; the owner picked Sticker album. No reason was given.
+- 2026-12-31: Sticker album (coloured room bands, tilted stickers, one long list of places). The owner found it messy, with too many things happening, and not simple or polished enough.
 
 Record rejected visual ideas and the reason after each owner review. Do not bring them back unless asked.

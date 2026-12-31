@@ -20,7 +20,7 @@
       "Uncertain details are not represented as facts",
       "No paid API calls or real image files in fixtures"
     ],
-    "status": "failing"
+    "status": "passing"
   },
   {
     "id": "place-item",
