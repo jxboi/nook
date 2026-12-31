@@ -8,7 +8,7 @@
       "Owner selects direction; approved references recorded and open decisions logged",
       "Single item journey understandable without explanation"
     ],
-    "status": "failing"
+    "status": "passing"
   },
   {
     "id": "add-one",

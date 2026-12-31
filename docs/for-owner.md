@@ -14,7 +14,7 @@ Project foundation prepared. No application has been built. You chose the Sticke
 
 ## Verification gaps
 
-The mockups were run in desktop Chromium at 390×844 and 320×568 by their builder, not on a physical phone, with a screen reader or by an independent reviewer.
+An independent verifier tested the Sticker album mockup in desktop Chromium at 390×844 and 320×568 and passed `design-first-slice` at revision 9e68dac. Not tested: a physical phone, its on-screen keyboard, a screen reader, or a real first-time user. For the real app: keep Undo available after moving to another screen (a slow second tap on Remove can lose it in the mockup).
 
 Project agent configuration can be inspected locally. Actual cross-model dispatch, live API bills, physical phone behavior and customer usefulness are unverified. Record the actual model IDs and observed results when tested.
 
