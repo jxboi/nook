@@ -41,7 +41,7 @@ export function HomeScreen({ home, lastAdded, onAdd, onUndo }: Props) {
               {unplaced.map((item) => (
                 <li key={item.id} className={item.id === lastAdded?.id ? 'thing is-new' : 'thing'}>
                   <Sticker drawing={item.drawing} />
-                  {item.name}
+                  <span>{item.name}</span>
                 </li>
               ))}
             </ul>

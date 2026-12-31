@@ -6,7 +6,7 @@ import { useFocusOnShow } from './useFocusOnShow';
 
 const problems: Record<Problem, string> = {
   nothing: 'Can\'t see anything. Try a different view.',
-  failed: 'That did not work. Try again.',
+  failed: 'That didn\'t work. Try again.',
 };
 
 interface Props {

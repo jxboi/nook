@@ -128,7 +128,7 @@ test('says when nothing is in view or reading fails', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Teal umbrella' })).toBeVisible();
   await page.goto('/?reader=fail');
   await photograph(page);
-  await expect(page.getByText('That did not work. Try again.')).toBeVisible();
+  await expect(page.getByText("That didn't work. Try again.")).toBeVisible();
 });
 
 test('ignores an answer that arrives after leaving', async ({ page }) => {

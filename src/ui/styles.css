@@ -46,6 +46,7 @@ header h1 { padding: 4px 0 10px; }
 .unplaced button { padding: 0 4px 0 20px; color: var(--action); font-weight: 600; }
 .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; padding: 22px 12px 18px; border-radius: var(--card); background: #fff; }
 .thing { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; text-align: center; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.thing span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; overflow: hidden; hyphens: auto; }
 .thing .sticker { width: 68px; height: 68px; }
 .is-new .sticker { animation: put .34s cubic-bezier(.2, .9, .3, 1.2); }
 .add { position: absolute; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); translate: -50%; display: flex; align-items: center; gap: 8px; padding: 0 26px 0 20px; box-shadow: 0 6px 18px rgb(26 29 33 / .18); }
