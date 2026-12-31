@@ -1,0 +1,85 @@
+import { useEffect, useReducer, useRef, useState, type MouseEvent } from 'react';
+import { reduce, start, type State } from '../add/flow';
+import { demoHome } from '../catalogue/demoHome';
+import { scenes, type Scene } from '../reader/fakeReader';
+import type { Reader } from '../reader/types';
+import { CameraScreen } from './CameraScreen';
+import { CheckScreen } from './CheckScreen';
+import { HomeScreen } from './HomeScreen';
+import { StickerEdge } from './Sticker';
+
+const SETTLE_MS = 400;
+/** The camera and "looking" are one screen to the person. */
+const screenOf = (state: State) => (state.step.at === 'looking' ? 'camera' : state.step.at);
+
+export function App({ reader }: { reader: Reader<Scene> }) {
+  const [state, send] = useReducer(reduce, demoHome.items, start);
+  const [sceneIndex, setSceneIndex] = useState(0);
+  const scene = scenes[sceneIndex % scenes.length]!;
+  const { step } = state;
+
+  const shot = step.at === 'looking' ? step.shot : null;
+  useEffect(() => {
+    if (shot === null) return;
+    const stop = new AbortController();
+    reader.read(scene, stop.signal).then(
+      (reading) => send({ type: 'read', shot, reading }),
+      () => stop.signal.aborted || send({ type: 'readFailed', shot }),
+    );
+    return () => stop.abort();
+    // The scene cannot change while looking.
+  }, [shot, reader]);
+
+  // The second tap of a double tap must not act on the screen that just appeared.
+  const screen = screenOf(state);
+  const shown = useRef({ screen, since: -Infinity });
+  if (shown.current.screen !== screen) shown.current = { screen, since: performance.now() };
+  const ignoreEarlyTaps = (e: MouseEvent) => {
+    if (performance.now() - shown.current.since < SETTLE_MS) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+
+  return (
+    <div className="app" onClickCapture={ignoreEarlyTaps}>
+      <StickerEdge />
+      {step.at === 'home' && (
+        <HomeScreen
+          home={{ ...demoHome, items: state.items }}
+          lastAdded={state.lastAdded}
+          onAdd={() => send({ type: 'openCamera' })}
+          onUndo={() => send({ type: 'undo' })}
+        />
+      )}
+      {(step.at === 'camera' || step.at === 'looking') && (
+        <CameraScreen
+          drawing={scene.drawing}
+          looking={step.at === 'looking'}
+          problem={step.at === 'camera' ? step.problem : null}
+          onShoot={() => send({ type: 'shoot' })}
+          onOther={() => {
+            setSceneIndex((i) => i + 1);
+            send({ type: 'openCamera' });
+          }}
+          onClose={() => send({ type: 'close' })}
+        />
+      )}
+      {step.at === 'check' && (
+        <CheckScreen
+          candidate={step.candidate}
+          name={step.name}
+          editing={step.editing}
+          onEdit={() => send({ type: 'editName' })}
+          onName={(name) => send({ type: 'setName', name })}
+          onRetry={() => send({ type: 'openCamera' })}
+          onSkip={() => send({ type: 'close' })}
+          onKeep={() => {
+            send({ type: 'keep', id: crypto.randomUUID() });
+            setSceneIndex((i) => i + 1);
+          }}
+        />
+      )}
+    </div>
+  );
+}

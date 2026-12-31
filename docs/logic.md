@@ -1,6 +1,6 @@
 # How it works
 
-Proposed behavior, not implemented. Keep this page in sync with the code once work starts.
+Adding one item is implemented with a fake reader; the rest is proposed. Keep this page in sync with the code once work starts.
 
 ```mermaid
 flowchart TD
@@ -22,6 +22,17 @@ flowchart TD
 - A candidate is not a saved object. Only user confirmation commits a record during the prototype.
 - An AI description may contain category, visible text, brand if clear, colour and useful observed attributes. Estimates are labelled estimates. Unknown fields stay unknown. Users can correct fields.
 - Capture source and time are not location evidence. The user chooses the location; a suggested place must never override that choice.
+
+## Adding one item, as built
+
+- The camera opens only when the person taps Add something. It is a drawing for now, and no camera permission is requested.
+- Each picture has a number. An answer counts only if it is for the current picture and the person is still waiting, so late answers are ignored.
+- When the reader is sure, its name is a suggestion that can be changed. When it is not, no name is filled in and the person picks or types one. A blank name cannot be added.
+- Add it saves one item with no place, shown under Not put away yet. Choosing the place is the next feature.
+- Skip saves nothing. Nothing in view, or a failed reading, returns to the camera with a message.
+- Undo removes the last item added, and is still offered after opening and closing the camera.
+- Buttons ignore taps for 0.4 seconds after a new screen appears, so a double tap never acts twice.
+- Nothing survives a reload yet; that belongs to `find-item`.
 
 ## Example decisions
 

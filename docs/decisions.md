@@ -17,4 +17,11 @@
 
 - Owner chose **Sticker album** from three interactive mockups (Open house, Sticker album, Plain words). Approved screens: `docs/mockups/approved/`; look and interaction rules: `docs/design.md`.
 - This settles the look and the add, place and find journey. Still open: item photo versus sticker only, first opening, live scan, room and place editing, and how the place list scales.
-- The build gate in AGENTS.md is unchanged until the owner says to start building.
+- The owner then approved starting the first slice, so the build gate is GO.
+
+## 2026-12-31 — first-slice tools
+
+- Vite, React and TypeScript, with Vitest for rules and Playwright for the real app at both phone sizes. Chosen by the builder as small, local and free of accounts or keys; the owner can change it.
+- The Rubik font and all drawings are served by the app itself, so it makes no outside requests.
+- Recognition sits behind a small `Reader` interface. Only the fake reader exists.
+- New items wait under "Not put away yet" until `place-item` is built.

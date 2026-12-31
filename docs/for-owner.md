@@ -2,14 +2,13 @@
 
 ## Current state
 
-Project foundation prepared. No application has been built. You chose the Sticker album direction; its approved screens are in `docs/mockups/approved/`. Build gate is still DESIGN: say GO to start building the first slice. Nothing is marked passing unless `features.json` says so.
+Project foundation prepared. Adding one item works in the app with sample data, a pretend camera and a scripted reader. You chose the Sticker album direction; its approved screens are in `docs/mockups/approved/`. The build gate is GO for the first slice. Nothing is marked passing unless `features.json` says so.
 
 ## Open decisions
 
-- Say whether to start building the first slice (changes the gate in AGENTS.md to GO).
 - Compare one-item and live scan on actual use; choose default after evidence.
 - Decide whether to retain an item thumbnail, with clear privacy controls. No raw video retention.
-- Choose first-slice implementation stack, hosting, provider and budget when needed. No key or paid request is needed for the fake reader.
+- Choose hosting, recognition provider and budget when needed. No key or paid request is needed for the fake reader.
 - Future household membership and sharing details are parked.
 
 ## Verification gaps
