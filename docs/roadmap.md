@@ -1,6 +1,6 @@
 # Roadmap
 
-1. Design exploration: two or three real interactive alternatives for opening, capture, placement and home browsing; select a coherent visual direction.
+1. Design exploration: two or three real interactive alternatives for opening, capture, placement and home browsing; select a coherent visual direction. Sticker album chosen 2026-12-31.
 2. First slice on sample data with a fake recogniser, including search, movement, removal and local persistence.
 3. Add simulated multi-item and live scan, then run bounded experiments on real or consented test fixtures if approved. Compare accuracy, manual work, speed and cost.
 4. Try on physical phones. Address first-time usability and accessibility issues, then invite a small willing test group only after privacy and data handling review.

@@ -1,6 +1,6 @@
 # Interactive prototypes
 
-Three proposals for `design-first-slice`, all **unapproved**. Fictional items, a pretend camera and a scripted recogniser; nothing is stored, sent or photographed. Mockups only: do not ship or extend them as the app.
+Three directions made for `design-first-slice`. **Sticker album was chosen** on 2026-12-31; Open house and Plain words are kept only as a record. Fictional items, a pretend camera and a scripted recogniser; nothing is stored, sent or photographed. Mockups only: do not ship or extend them as the app.
 
 Open a file in a browser at phone size (no build or server needed). Fonts load from Google Fonts, with fallbacks offline.
 

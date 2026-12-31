@@ -2,11 +2,11 @@
 
 ## Current state
 
-Project foundation prepared. No application has been built. Three interactive mockups (Open house, Sticker album, Plain words) are ready to compare in `docs/mockups/play/`; none is approved. Build gate is DESIGN: settle visually important choices with interactive mockups first. Nothing is marked passing.
+Project foundation prepared. No application has been built. You chose the Sticker album direction; its approved screens are in `docs/mockups/approved/`. Build gate is still DESIGN: say GO to start building the first slice. Nothing is marked passing unless `features.json` says so.
 
 ## Open decisions
 
-- Choose a visual direction from the three mockups, or name the parts to combine. `design-first-slice` stays failing until then.
+- Say whether to start building the first slice (changes the gate in AGENTS.md to GO).
 - Compare one-item and live scan on actual use; choose default after evidence.
 - Decide whether to retain an item thumbnail, with clear privacy controls. No raw video retention.
 - Choose first-slice implementation stack, hosting, provider and budget when needed. No key or paid request is needed for the fake reader.
