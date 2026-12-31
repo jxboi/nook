@@ -39,7 +39,7 @@ test('adds a recognised item once, then undoes it', async ({ page }) => {
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await page.touchscreen.tap(x, y);
   await page.touchscreen.tap(x, y);
-  await expect(unplaced(page).getByText('Teal umbrella')).toBeVisible();
+  await expect(added(page).filter({ hasText: 'Teal umbrella' })).toBeVisible();
   await expect(added(page)).toHaveCount(1);
   await settle(page);
   await tap(page, 'Undo');
@@ -57,7 +57,7 @@ test('corrects a name', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Add it' })).toBeDisabled();
   await page.getByRole('textbox', { name: 'Name' }).fill('Beach umbrella');
   await tap(page, 'Add it');
-  await expect(unplaced(page).getByText('Beach umbrella')).toBeVisible();
+  await expect(added(page).filter({ hasText: 'Beach umbrella' })).toBeVisible();
 });
 
 test('claims no name when unsure', async ({ page }) => {
@@ -69,7 +69,7 @@ test('claims no name when unsure', async ({ page }) => {
   await tap(page, 'Phone charger');
   await expect(page.getByRole('heading', { name: 'Phone charger' })).toBeFocused();
   await tap(page, 'Add it');
-  await expect(unplaced(page).getByText('Phone charger')).toBeVisible();
+  await expect(added(page).filter({ hasText: 'Phone charger' })).toBeVisible();
 });
 
 test('takes a typed name when no suggestion fits', async ({ page }) => {
@@ -82,7 +82,7 @@ test('takes a typed name when no suggestion fits', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Add it' })).toBeDisabled();
   await page.getByRole('textbox', { name: 'Name' }).fill('Camera charger');
   await page.keyboard.press('Enter');
-  await expect(unplaced(page).getByText('Camera charger')).toBeVisible();
+  await expect(added(page).filter({ hasText: 'Camera charger' })).toBeVisible();
 });
 
 test('skips a suggestion and saves nothing', async ({ page }) => {
