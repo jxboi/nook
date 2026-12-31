@@ -12,3 +12,9 @@
 - Reuse Basket Buddy's separation of product vision, design, first slice, logic, decisions, feature checks and owner handover; Builder/Verifier/Judge must be independent. Do not copy approved visuals or grocery-specific implementation.
 - Codex default Sol 6.2 Medium; Astra 6.3 Medium for meaningful design, architecture and judgment. Claude Code default Opus 5.6 for design AND main implementation; Sonnet 5.6 only for simpler helpers. Medium where supported.
 - Setup is documentation/agent scaffold first. No approved mockups or working app yet. Do not mark features passing or claim live recognition has been tested.
+
+## 2026-12-31 — visual direction
+
+- Owner chose **Sticker album** from three interactive mockups (Open house, Sticker album, Plain words). Approved screens: `docs/mockups/approved/`; look and interaction rules: `docs/design.md`.
+- This settles the look and the add, place and find journey. Still open: item photo versus sticker only, first opening, live scan, room and place editing, and how the place list scales.
+- The build gate in AGENTS.md is unchanged until the owner says to start building.

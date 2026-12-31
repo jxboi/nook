@@ -28,11 +28,23 @@ How Nook looks, reads and moves. The judge uses these rules and, once approved, 
 | Search | Find an item and its location |
 | Item | Identify the specific object, move or remove it |
 
-This list is a starting point, not a mandated navigation structure. Combine steps if a prototype demonstrates less friction. No visual direction or separate screen is approved yet.
+This list is a starting point, not a mandated navigation structure. Combine steps if a prototype demonstrates less friction. The Sticker album direction is approved; its screens are the reference for add, recognition, put away, search and item. First opening and live scan are not designed yet.
 
 ## Visual identity
 
-Explore a small set of genuinely different visual directions. Choose a cohesive illustration style, typeface, colour palette and motion language with the owner before committing production UI. Do not copy Basket Buddy's pink palette, mascot, grocery assets or rewards automatically. Show alternatives in real phone-sized interactive mockups using fictional objects.
+The approved direction is **Sticker album** (see `docs/mockups/`):
+
+- Every item is a die-cut sticker: a flat drawing with a white outline and a small shadow, slightly tilted. Things come first; the home is a wall of stickers grouped by room.
+- Each room owns one flat colour, used wherever that room appears: Kitchen `#ffd52e`, Bedroom `#ff8f68`, Living room `#7fd6c2`, Storeroom `#aebcff`. The room's name is always written too, so colour never carries meaning alone.
+- Blue `#2f49d8` frames the app and marks the main action; ink is `#14194a`. The typeface is Rubik.
+- Find and add stay at the bottom, within thumb reach.
+- Putting away is one step: drag the sticker to a place, or tap it, from one list of every place grouped by room, then confirm. Holding a sticker near the list's edge scrolls it.
+- A double tap never acts twice: a new screen ignores taps for a moment after it appears.
+- A saved sticker lands in its room with a short press-down motion, and undo is offered.
+
+Known risks to watch: places are only names, and the one list gets long as a home grows.
+
+Do not copy Basket Buddy's pink palette, mascot, grocery assets or rewards automatically. Show new screens in phone-sized interactive mockups using fictional objects before building them.
 
 ## Motion and accessibility
 
@@ -52,4 +64,6 @@ Present what it recognises first. Let the person update a name or count, skip an
 
 ## Tried and dropped
 
-None yet. Record rejected visual ideas and the reason after each owner review. Do not bring them back unless asked.
+- 2026-12-31: Open house (rooms you can see into) and Plain words (the home as sentences) were not chosen; the owner picked Sticker album. No reason was given.
+
+Record rejected visual ideas and the reason after each owner review. Do not bring them back unless asked.
