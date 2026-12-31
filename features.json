@@ -1,0 +1,61 @@
+[
+  {
+    "id": "design-first-slice",
+    "screen": "all",
+    "description": "Review an interactive design for add, place, find",
+    "checks": [
+      "Two or three genuinely distinct phone-sized alternatives with fictional data",
+      "Owner selects direction; approved references recorded and open decisions logged",
+      "Single item journey understandable without explanation"
+    ],
+    "status": "failing"
+  },
+  {
+    "id": "add-one",
+    "screen": "capture",
+    "description": "Add and recognise a single item with the fake reader",
+    "checks": [
+      "Capture intentionally started; nothing asks for permission at launch",
+      "Recognised candidate can be corrected or skipped",
+      "Uncertain details are not represented as facts",
+      "No paid API calls or real image files in fixtures"
+    ],
+    "status": "failing"
+  },
+  {
+    "id": "place-item",
+    "screen": "placement",
+    "description": "Put an object into a room or container",
+    "checks": [
+      "Choose room and nested place by tap; dragging if supported has an accessible alternative",
+      "Confirm saves exactly one item at the selected place",
+      "Cancel saves nothing"
+    ],
+    "status": "failing"
+  },
+  {
+    "id": "find-item",
+    "screen": "home/search",
+    "description": "See what is owned and find its last recorded location",
+    "checks": [
+      "Search finds correct fixture and distinguishes similar items",
+      "Room and nested container browsing return the right items",
+      "Reload preserves records",
+      "Move or remove updates search and browse consistently"
+    ],
+    "status": "failing"
+  },
+  {
+    "id": "live-scan-experiment",
+    "screen": "capture",
+    "description": "Test automatic selected-frame scan with fake recognition",
+    "checks": [
+      "No repeated shutter taps are needed; multiple candidate items may appear",
+      "Same object from repeated views does not create duplicates; distinct similar objects remain distinct",
+      "User can correct, confirm or discard candidates",
+      "Stopping or leaving ignores late results, stops camera and does not store video",
+      "Record recognition, correction, latency and cost evidence separately for simulation vs any later authorized real test"
+    ],
+    "status": "failing"
+  }
+]

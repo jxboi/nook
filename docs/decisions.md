@@ -1,0 +1,14 @@
+# Decisions
+
+## 2026-12-31 — product/workflow discussion
+
+- Nook is a separate home catalogue inspired by Basket Buddy. Both knowing what you own and finding where it is matter equally.
+- Dependable baseline: single object photo. Multiple objects are supported as an experiment; accuracy and experience must be tested before choosing the default.
+- Include experimental hands-free live camera capture in the first build. User points the camera rather than pressing the shutter repeatedly. Try selected frames while preview runs and compare with true live models if useful; no video file required.
+- AI proposes details and an icon from a fixed visual vocabulary; exact weight, size and brand are unknown unless supported. User picks the place. Nested places should be possible.
+- Friendly illustrated experience, not spreadsheet-like. Dragging with tap alternative. Final visual identity, photos vs icons and thumbnail retention remain open.
+- Single-user prototype, eventual shared household access.
+- User created GitHub repository jxboi/nook. Name is provisional pending naming checks.
+- Reuse Basket Buddy's separation of product vision, design, first slice, logic, decisions, feature checks and owner handover; Builder/Verifier/Judge must be independent. Do not copy approved visuals or grocery-specific implementation.
+- Codex default Sol 6.2 Medium; Astra 6.3 Medium for meaningful design, architecture and judgment. Claude Code default Opus 5.6 for design AND main implementation; Sonnet 5.6 only for simpler helpers. Medium where supported.
+- Setup is documentation/agent scaffold first. No approved mockups or working app yet. Do not mark features passing or claim live recognition has been tested.

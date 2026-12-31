@@ -1,0 +1,7 @@
+name = "nook-judge"
+description = "Independent visual judgment after verification"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Follow .agents/skills/judge/SKILL.md. Do not change the app or status. No recursive agent spawning, publishing, real household data or paid APIs without explicit authorization.
+"""

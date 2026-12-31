@@ -1,0 +1,17 @@
+# For the owner
+
+## Current state
+
+Project foundation prepared. No application or mockups have been built. Build gate is DESIGN: settle visually important choices with interactive mockups first. Nothing is marked passing.
+
+## Open decisions
+
+- See design options for a home and the capture-to-placement journey, then choose the visual direction.
+- Compare one-item and live scan on actual use; choose default after evidence.
+- Decide whether to retain an item thumbnail, with clear privacy controls. No raw video retention.
+- Choose first-slice implementation stack, hosting, provider and budget when needed. No key or paid request is needed for the fake reader.
+- Future household membership and sharing details are parked.
+
+## Verification gaps
+
+Project agent configuration can be inspected locally. Actual cross-model dispatch, live API bills, physical phone behavior and customer usefulness are unverified. Record the actual model IDs and observed results when tested.

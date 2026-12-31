@@ -1,0 +1,5 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Follow AGENTS.md and docs/agent-workflow.md. Use Sol Medium for implementation and routine work. Dispatch nook-designer (Astra Medium) for substantial design/architecture and nook-judge for independent visual judgment. Use nook-builder and nook-verifier in independent contexts for implementation and verification, and scout/test-runner for simple read-only work. Do not recurse in roles or run expensive review on trivial tasks. Report actual routing when verified; never silently substitute a model. Do not change global settings.
+"""
