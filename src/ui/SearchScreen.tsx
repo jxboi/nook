@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { whereIs } from '../catalogue/home';
 import { search } from '../catalogue/search';
 import type { Home } from '../catalogue/types';
@@ -11,15 +11,20 @@ interface Props {
   home: Home;
   query: string;
   done: Done | null;
+  scroll: number;
   onQuery: (query: string) => void;
-  onOpen: (itemId: string) => void;
+  onOpen: (itemId: string, scroll: number) => void;
   onCancel: () => void;
   onUndo: () => void;
 }
 
-export function SearchScreen({ home, query, done, onQuery, onOpen, onCancel, onUndo }: Props) {
+export function SearchScreen({ home, query, done, scroll, onQuery, onOpen, onCancel, onUndo }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const box = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    list.current!.scrollTop = scroll;
+  }, [done, scroll, query]);
   useEffect(() => {
     if (done) return;
     // Coming back to results should not bring the phone's keyboard up over them.
@@ -46,7 +51,7 @@ export function SearchScreen({ home, query, done, onQuery, onOpen, onCancel, onU
         </label>
         <button className="cancel" onClick={onCancel}>Cancel</button>
       </header>
-      <div className={done ? 'scroll above-note' : 'scroll'}>
+      <div className={done ? 'scroll above-note' : 'scroll'} ref={list}>
         <p className={found.length ? 'visually-hidden' : 'empty'} role="status">
           {found.length ? query.trim() && `${found.length} found` : 'No match for that'}
         </p>
@@ -54,7 +59,7 @@ export function SearchScreen({ home, query, done, onQuery, onOpen, onCancel, onU
           <ul className="list">
             {found.map((item) => (
               <li key={item.id}>
-                <button className="result" onClick={() => onOpen(item.id)}>
+                <button className="result" onClick={() => onOpen(item.id, list.current!.scrollTop)}>
                   <Sticker drawing={item.drawing} />
                   <span>
                     {item.name}

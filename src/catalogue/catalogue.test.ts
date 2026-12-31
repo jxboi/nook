@@ -16,6 +16,9 @@ describe('search', () => {
   });
   it('accepts plurals, and finds nothing for nonsense', () => {
     expect(find('pegs')).toHaveLength(2);
+    expect(find('torches')).toHaveLength(1);
+    expect(find('tvs')).toHaveLength(1);
+    expect(find('🙂')).toEqual([]);
     expect(find('zebra')).toEqual([]);
     expect(find('mug zebra')).toEqual([]);
   });
@@ -51,9 +54,12 @@ describe('keeping items', () => {
   });
   it('leaves out records it cannot place', () => {
     const good = demoHome.items[0]!;
-    expect(loadItems(demoHome, store(JSON.stringify([null, { ...good, placeId: 'gone' }, good])))).toEqual([good]);
+    expect(loadItems(demoHome, store(JSON.stringify([null, { ...good, placeId: 'gone' }, { ...good, words: 7 }, { ...good, drawing: 'cat' }, { ...good, name: ' ' }, good, good])))).toEqual([good]);
   });
-  it('says so when the phone refuses', () => {
+  it('still works, and says so, when the phone refuses', () => {
+    // There is no localStorage here, as when a browser blocks site data.
+    expect(loadItems(demoHome)).toBe(demoHome.items);
+    expect(saveItems([])).toBe(false);
     expect(saveItems([], { setItem() { throw new Error('full'); } })).toBe(false);
   });
 });

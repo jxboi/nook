@@ -79,14 +79,14 @@ describe('putting it away', () => {
 
 describe('finding, moving and removing', () => {
   const torch = 'demo-8';
-  const openTorch: Event[] = [{ type: 'openRoom', roomId: 'store' }, { type: 'openItem', itemId: torch }];
+  const openTorch: Event[] = [{ type: 'openRoom', roomId: 'store' }, { type: 'openItem', itemId: torch, scroll: 70 }];
   const moveIt: Event[] = [{ type: 'move' }, { type: 'chooseRoom', roomId: 'kitchen' }, { type: 'place', placeId: 'kitchen/top', id: 'unused' }];
   const ids = (state: State) => state.items.map((i) => i.id).sort();
 
   it('returns to where the item was opened from', () => {
-    expect(run(...openTorch, { type: 'back' }).step).toEqual({ at: 'room', roomId: 'store', done: null });
-    const searched = run({ type: 'openSearch' }, { type: 'setQuery', query: 'tor' }, { type: 'openItem', itemId: torch }, { type: 'back' });
-    expect(searched.step).toEqual({ at: 'search', query: 'tor', done: null });
+    expect(run(...openTorch, { type: 'back' }).step).toEqual({ at: 'room', roomId: 'store', done: null, scroll: 70 });
+    const searched = run({ type: 'openSearch' }, { type: 'setQuery', query: 'tor' }, { type: 'openItem', itemId: torch, scroll: 70 }, { type: 'back' });
+    expect(searched.step).toEqual({ at: 'search', query: 'tor', done: null, scroll: 70 });
   });
 
   it('moves the same item, without adding or losing any', () => {
@@ -103,9 +103,11 @@ describe('finding, moving and removing', () => {
   });
 
   it('removes one of two identical items, and can bring it back', () => {
-    const removed = run({ type: 'openSearch' }, { type: 'setQuery', query: 'peg' }, { type: 'openItem', itemId: 'demo-10' }, { type: 'remove' }, { type: 'remove' });
+    const removed = run({ type: 'openSearch' }, { type: 'setQuery', query: 'peg' }, { type: 'openItem', itemId: 'demo-10', scroll: 0 }, { type: 'remove' }, { type: 'remove' });
     expect(removed.items).toEqual(demoHome.items.filter((i) => i.id !== 'demo-10'));
     expect(removed.step).toMatchObject({ at: 'search', query: 'peg', done: { label: 'Removed' } });
     expect(reduce(removed, { type: 'undo' })).toMatchObject({ items: demoHome.items, step: { at: 'search', query: 'peg', done: null } });
+    const typedMore = reduce(reduce(removed, { type: 'setQuery', query: 'mug' }), { type: 'undo' });
+    expect(typedMore).toMatchObject({ items: demoHome.items, step: { at: 'search', query: 'mug', done: null } });
   });
 });

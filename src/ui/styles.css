@@ -53,7 +53,8 @@ header .round { margin-left: -10px; }
 
 /* Item */
 .where { margin-top: 6px; color: var(--soft); }
-.remove { margin-top: 6px; font-weight: 600; text-align: center; color: var(--soft); }
+/* Only as wide as its word, so a slow second tap cannot reach Undo, which then appears on the right. */
+.remove { align-self: center; margin-top: 6px; padding: 0 20px; font-weight: 600; text-align: center; color: var(--soft); }
 
 /* Home */
 header h1 { padding: 4px 0 10px; }

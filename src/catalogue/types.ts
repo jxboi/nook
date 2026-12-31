@@ -1,7 +1,8 @@
 /** Names of the drawings in src/ui/drawings.svg. */
-export type Drawing =
-  | 'spoon' | 'corkscrew' | 'mug' | 'backpack' | 'stove' | 'torch'
-  | 'peg' | 'tv' | 'umbrella' | 'charger' | 'tape';
+export const drawings = [
+  'spoon', 'corkscrew', 'mug', 'backpack', 'stove', 'torch', 'peg', 'tv', 'umbrella', 'charger', 'tape',
+] as const;
+export type Drawing = (typeof drawings)[number];
 
 export interface Place {
   id: string;

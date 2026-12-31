@@ -112,3 +112,46 @@ test('keeps a new thing after a reload, and says when it cannot', async ({ page 
   await tap(page, 'Back to home');
   await expect(page.getByRole('alert')).toContainText('could not save');
 });
+
+test('opens and adds when the browser blocks site data', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }));
+  await holdUmbrella(page);
+  await putInCupboard(page);
+  await tap(page, 'Back to home');
+  await expect(kitchenCard(page)).toHaveCount(4);
+  await expect(page.getByRole('alert')).toBeVisible();
+});
+
+test('Remove and Undo never sit under the same finger', async ({ page }) => {
+  await page.goto('/');
+  await tap(page, 'Storeroom');
+  await tap(page, 'Torch');
+  const remove = (await page.getByRole('button', { name: 'Remove' }).boundingBox())!;
+  await tap(page, 'Remove');
+  const undo = (await page.getByRole('button', { name: 'Undo' }).boundingBox())!;
+  expect(remove.x + remove.width).toBeLessThan(undo.x);
+});
+
+test('comes back to the same point in a long list', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('nook.items.v1', JSON.stringify(
+    Array.from({ length: 60 }, (_, i) => ({ id: `x${i}`, name: `Mug ${i + 10}`, drawing: 'mug', placeId: 'store/box' })),
+  )));
+  await page.reload();
+  const seen = async (name: string) => {
+    await page.getByRole('button', { name }).first().scrollIntoViewIfNeeded();
+    const before = await page.locator('.scroll').evaluate((el) => el.scrollTop);
+    expect(before).toBeGreaterThan(100);
+    await page.getByRole('button', { name }).first().tap();
+    await page.waitForTimeout(450);
+    await tap(page, 'Back');
+    expect(await page.locator('.scroll').evaluate((el) => el.scrollTop)).toBe(before);
+  };
+  await tap(page, 'Storeroom');
+  await seen('Mug 60');
+  await tap(page, 'Back to home');
+  await find(page, 'mug');
+  await seen('Mug 60');
+  await page.getByRole('textbox').fill('mu');
+  expect(await page.locator('.scroll').evaluate((el) => el.scrollTop)).toBe(0);
+});

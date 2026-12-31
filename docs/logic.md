@@ -37,10 +37,10 @@ flowchart TD
 
 ## Finding, moving and removing, as built
 
-- Search needs every word typed to match the start of a word in the item's name, its other known words (such as "camping") or its place. Name matches come first, then other words, then place. Case, accents and a plural "s" are ignored. Before typing, it lists everything by name.
+- Search needs every word typed to match the start of a word in the item's name, its other known words (such as "camping") or its place. Name matches come first, then other words, then place. Case, accents and a plural "s" or "es" are ignored. Before typing, it lists everything by name.
 - Only the sample items have other known words. Things the person adds are found by name and place.
 - Results show where each thing is, which tells similar items apart. Two identical items in one spot stay two records.
-- A thing opened from a room or from search returns there, with the search still filled in.
+- A thing opened from a room or from search returns there, with the search still filled in and the list where it was.
 - Move asks the same room and spot questions, keeps the same record and shows the new room. Undo returns to the item in its old place. Cancel changes nothing.
 - Remove happens at once, stays on the same room or search, and offers Undo there. Undo ends when the person leaves that screen.
 - Every change is kept in this browser's own storage, on this device only, as names, drawings and places. Nothing is sent. If the browser refuses, Home says the change will be lost. Two open tabs do not merge: the last one to change wins.

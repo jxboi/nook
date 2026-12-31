@@ -13,8 +13,9 @@ export interface Done {
   undo: { items: Item[]; step: Step };
 }
 
-export type RoomStep = { at: 'room'; roomId: string; done: Done | null };
-export type SearchStep = { at: 'search'; query: string; done: Done | null };
+/** `scroll` is how far down the list was when an item was opened from it. */
+export type RoomStep = { at: 'room'; roomId: string; done: Done | null; scroll: number };
+export type SearchStep = { at: 'search'; query: string; done: Done | null; scroll: number };
 /** Remembers where it was opened from. */
 export type ItemStep = { at: 'item'; itemId: string; from: RoomStep | SearchStep };
 
@@ -53,7 +54,7 @@ export type Event =
   | { type: 'openRoom'; roomId: string }
   | { type: 'openSearch' }
   | { type: 'setQuery'; query: string }
-  | { type: 'openItem'; itemId: string }
+  | { type: 'openItem'; itemId: string; scroll: number }
   | { type: 'back' }
   | { type: 'move' }
   | { type: 'remove' };
@@ -104,20 +105,21 @@ export function reduce(state: State, event: Event): State {
         itemId: item.id,
         undo: { items: state.items, step: moving ?? { at: 'home' } },
       };
-      return { ...state, items: [...state.items.filter((i) => i.id !== item.id), item], step: { at: 'room', roomId, done } };
+      return { ...state, items: [...state.items.filter((i) => i.id !== item.id), item], step: { at: 'room', roomId, done, scroll: 0 } };
     }
     case 'undo':
       if ((step.at !== 'room' && step.at !== 'search') || !step.done) return state;
-      return { ...state, ...step.done.undo };
+      // In search, keep what has been typed since.
+      return { ...state, items: step.done.undo.items, step: step.at === 'search' ? { ...step, done: null } : step.done.undo.step };
     case 'openRoom':
-      return step.at === 'home' ? go({ at: 'room', roomId: event.roomId, done: null }) : state;
+      return step.at === 'home' ? go({ at: 'room', roomId: event.roomId, done: null, scroll: 0 }) : state;
     case 'openSearch':
-      return step.at === 'home' ? go({ at: 'search', query: '', done: null }) : state;
+      return step.at === 'home' ? go({ at: 'search', query: '', done: null, scroll: 0 }) : state;
     case 'setQuery':
-      return step.at === 'search' ? go({ ...step, query: event.query }) : state;
+      return step.at === 'search' ? go({ ...step, query: event.query, scroll: 0 }) : state;
     case 'openItem':
       if (step.at !== 'room' && step.at !== 'search') return state;
-      return go({ at: 'item', itemId: event.itemId, from: { ...step, done: null } });
+      return go({ at: 'item', itemId: event.itemId, from: { ...step, done: null, scroll: event.scroll } });
     case 'back':
       if (step.at === 'item') return go(step.from);
       return go(step.at === 'rooms' && step.moving ? step.moving : { at: 'home' });

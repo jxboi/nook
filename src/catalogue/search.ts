@@ -9,12 +9,13 @@ const wordsOf = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').t
  */
 export function search(home: Home, query: string): Item[] {
   const asked = wordsOf(query);
+  if (!asked.length && query.trim()) return [];
   return home.items
     .map((item) => {
       const fields = [item.name, item.words ?? '', whereIs(home, item)].map(wordsOf);
       const ranks = asked.map((word) => {
-        const single = word.length > 3 ? word.replace(/s$/, '') : word;
-        return fields.findIndex((field) => field.some((w) => w.startsWith(word) || w.startsWith(single)));
+        const singular = [word.replace(/s$/, ''), word.replace(/es$/, '')];
+        return fields.findIndex((field) => field.some((w) => w.startsWith(word) || singular.includes(w)));
       });
       return { item, found: !ranks.includes(-1), rank: Math.max(0, ...ranks) };
     })

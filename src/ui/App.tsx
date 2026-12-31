@@ -122,7 +122,8 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
           home={home}
           roomId={step.roomId}
           done={step.done}
-          onOpen={(itemId) => send({ type: 'openItem', itemId })}
+          scroll={step.scroll}
+          onOpen={(itemId, scroll) => send({ type: 'openItem', itemId, scroll })}
           onBack={() => send({ type: 'back' })}
           onUndo={() => send({ type: 'undo' })}
         />
@@ -132,8 +133,9 @@ export function App({ reader, firstScene }: { reader: Reader<Scene>; firstScene:
           home={home}
           query={step.query}
           done={step.done}
+          scroll={step.scroll}
           onQuery={(query) => send({ type: 'setQuery', query })}
-          onOpen={(itemId) => send({ type: 'openItem', itemId })}
+          onOpen={(itemId, scroll) => send({ type: 'openItem', itemId, scroll })}
           onCancel={() => send({ type: 'back' })}
           onUndo={() => send({ type: 'undo' })}
         />
