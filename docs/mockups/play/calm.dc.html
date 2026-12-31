@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nook</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}
+.app{--ink:#1a1d21;--soft:#666c75;--bg:#f1f2f4;--act:#2f5fd0;position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:var(--bg);color:var(--ink);font:400 17px/1.35 "Figtree",system-ui,sans-serif}
+.s{height:100%;display:flex;flex-direction:column;position:relative;animation:in .22s ease-out}.sc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 20px 110px}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;min-height:44px;cursor:pointer;text-align:left}button:disabled{opacity:.4}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.015em;overflow-wrap:anywhere}h1:focus,.note:focus{outline:none}h2{font-size:17px;font-weight:600}b{font-weight:600}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.st{display:block;overflow:visible;filter:url(#cut)}.ic{width:24px;height:24px;display:block;flex:none}.go{color:#9aa0a8;width:20px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;margin-left:-10px;flex:none}
+.top{flex:none;padding:12px 20px 0}.top h1{padding:4px 0 16px}
+.find{display:flex;align-items:center;gap:10px;width:100%;height:50px;padding:0 16px;border-radius:25px;background:#fff;color:var(--soft)}.top .find{flex:1;min-width:0;width:auto}.find input{flex:1;min-width:0;height:50px;border:0;background:none;outline:none;color:var(--ink);-webkit-appearance:none;appearance:none}.find input::placeholder{color:var(--soft);opacity:1}.find:focus-within{outline:2px solid var(--act)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.tile{display:block;width:100%}.tile b{display:block;padding:10px 4px 0}
+.pic{display:grid;grid-template-columns:1fr 1fr;gap:10px;aspect-ratio:1;padding:20px;border-radius:26px;background:#fff;place-items:center;align-content:center}.pic .st{width:100%;aspect-ratio:1}.pic.solo{grid-template-columns:62%;justify-content:center}.pic.none{background:#e6e8eb}.tile[data-over=true] .pic{box-shadow:0 0 0 3px var(--act)}
+.fab{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:56px;padding:0 26px 0 20px;border-radius:28px;background:var(--act);color:#fff;font-weight:600;box-shadow:0 6px 18px rgba(26,29,33,.18)}
+.group{padding:0 0 26px}.group h2{padding-bottom:10px;color:var(--soft)}.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px;padding:22px 12px 18px;border-radius:26px;background:#fff}.thing{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:15px;line-height:1.25}.thing .st{width:68px;height:68px}
+.list{border-radius:26px;background:#fff;padding:4px 18px}.row{display:flex;align-items:center;gap:16px;width:100%;min-height:72px}.row .st{width:46px;height:46px;flex:none}.row span{flex:1;min-width:0}.row b{display:block}.row small{display:block;font-size:15px;color:var(--soft)}.row+.row{border-top:1px solid #ebedf0}.pick{min-height:62px;font-weight:600}.empty{padding:24px 4px;color:var(--soft)}
+.hero{flex:1;min-height:90px;display:grid;place-items:center;overflow:hidden}.hero .st{height:min(78%,230px);aspect-ratio:1;min-height:0}
+.foot{flex:none;padding:0 20px 24px;display:flex;flex-direction:column;gap:6px}.foot .find{height:54px;border-radius:16px}.names{display:flex;flex-direction:column}.foot p{color:var(--soft)}
+.main{width:100%;min-height:56px;border-radius:28px;background:var(--act);color:#fff;font-weight:600;text-align:center;margin-top:18px}.quiet{width:100%;text-align:center;color:var(--soft);font-weight:600}
+.title{display:flex;align-items:center;gap:4px;width:100%}.title h1{flex:1}
+.cam{background:#d9dbde}.cam .ib{background:#fff;margin:0}.cam .top{position:absolute;z-index:1}.look{flex:1;width:100%;display:grid;place-items:center;position:relative;overflow:hidden}.look::after{content:"";position:absolute;inset:56% 0 0;background:#c5c8cc}.look .st{width:58%;height:auto;aspect-ratio:1;filter:none;z-index:1}.shut{position:absolute;z-index:1;left:50%;bottom:34px;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:#fff;border:5px solid #d9dbde;box-shadow:0 0 0 4px #fff}
+.hold{display:flex;align-items:center;gap:16px;padding:2px 0 22px}.hold .st{width:76px;height:76px}.hold h1{font-size:26px}
+.note{position:absolute;left:20px;right:20px;bottom:24px;display:flex;align-items:center;min-height:56px;padding:0 8px 0 22px;border-radius:28px;background:var(--ink);color:#fff}.note span{flex:1}.note button{padding:0 16px;font-weight:600}
+@keyframes in{from{opacity:.4}to{opacity:1}}@keyframes put{from{transform:translateY(-34px) scale(1.25)}to{transform:none}}.fresh .st{animation:put .34s cubic-bezier(.2,.9,.3,1.2)}
+@media(max-width:350px){.pic{padding:16px}.shelf{padding:18px 6px 14px}.thing .st{width:60px;height:60px}}
+@media(max-height:620px){.hero .st{height:min(84%,170px)}.main{margin-top:10px}.foot{padding-bottom:16px}.top h1{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div class="app">
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6aa5f2"></stop><stop offset="1" stop-color="#2f66c9"></stop></linearGradient>
+<linearGradient id="g-blue2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a59b3"></stop><stop offset="1" stop-color="#4d86dd"></stop></linearGradient>
+<linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a63"></stop><stop offset="1" stop-color="#a9683a"></stop></linearGradient>
+<linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9edf1"></stop><stop offset=".45" stop-color="#c3cbd4"></stop><stop offset="1" stop-color="#8d98a5"></stop></linearGradient>
+<linearGradient id="g-china" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#f3f4f6"></stop><stop offset="1" stop-color="#cfd5dd"></stop></linearGradient>
+<linearGradient id="g-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee6a5f"></stop><stop offset="1" stop-color="#c63a38"></stop></linearGradient>
+<linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6a04d"></stop><stop offset="1" stop-color="#d9702a"></stop></linearGradient>
+<linearGradient id="g-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6472"></stop><stop offset="1" stop-color="#2b323c"></stop></linearGradient>
+<linearGradient id="g-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#47617d"></stop><stop offset="1" stop-color="#1c2836"></stop></linearGradient>
+<linearGradient id="g-yellow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd766"></stop><stop offset="1" stop-color="#eba91c"></stop></linearGradient>
+<filter id="cut" x="-15%" y="-15%" width="130%" height="135%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="a"></feMorphology><feGaussianBlur in="a" stdDeviation="1" result="b"></feGaussianBlur><feComponentTransfer in="b" result="fat"><feFuncA type="linear" slope="6" intercept="-2.2"></feFuncA></feComponentTransfer><feFlood flood-color="#fff"></feFlood><feComposite in2="fat" operator="in" result="edge"></feComposite><feGaussianBlur in="fat" stdDeviation="2.2" result="s"></feGaussianBlur><feOffset in="s" dy="2" result="so"></feOffset><feFlood flood-color="#1b2430" flood-opacity=".26"></feFlood><feComposite in2="so" operator="in" result="shade"></feComposite><feMerge><feMergeNode in="shade"></feMergeNode><feMergeNode in="edge"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+<symbol id="i-spoon" viewBox="0 0 120 120"><path fill="url(#g-blue)" d="M52 57 91 18a10.500 10.500 0 0 1 15 15L66 71z"></path><circle cx="97" cy="24" r="3.800" fill="#fff"></circle><circle cx="43" cy="78" r="29" fill="url(#g-blue)"></circle><circle cx="43" cy="78" r="21.500" fill="url(#g-blue2)"></circle><path fill="none" stroke="#a9cbf8" stroke-width="3.500" stroke-linecap="round" d="M57 91a19 19 0 0 1-17 6"></path></symbol>
+<symbol id="i-corkscrew" viewBox="0 0 120 120"><g fill="none" stroke-linecap="round" stroke-width="6"><path stroke="#8d98a5" d="M60 40v8M69 54 51 60M69 68 51 74M69 82 51 88"></path><path stroke="#cbd2da" d="M60 47q10 1 9 7M51 60q-1 5 18 8M51 74q-1 5 18 8M51 88q0 5 10 7l1 10"></path></g><rect x="53" y="28" width="14" height="16" rx="3" fill="url(#g-steel)"></rect><rect x="14" y="12" width="92" height="22" rx="11" fill="url(#g-wood)"></rect><path fill="none" stroke="#efc196" stroke-width="3" stroke-linecap="round" d="M26 18.500h52"></path></symbol>
+<symbol id="i-mug" viewBox="0 0 120 120"><path fill="none" stroke="#c6cdd6" stroke-width="10" d="M80 46h8a16 16 0 0 1 0 36h-10"></path><path fill="none" stroke="#e6e9ed" stroke-width="4" d="M82 44h7a18 18 0 0 1 15 10"></path><path fill="url(#g-china)" d="M18 28h66v58a18 18 0 0 1-18 18H36a18 18 0 0 1-18-18z"></path><ellipse cx="51" cy="28" rx="33" ry="8.500" fill="#fdfdfe"></ellipse><ellipse cx="51" cy="29" rx="27.500" ry="6" fill="#aeb7c2"></ellipse><path fill="#8e99a6" d="M24.500 27.500q8-4.500 26.500-4.500t26.500 4.500Q70 25.500 51 25.500t-26.500 2z"></path></symbol>
+<symbol id="i-backpack" viewBox="0 0 120 120"><path fill="none" stroke="#9c2b2c" stroke-width="7" d="M45 22v-3a9 9 0 0 1 9-9h12a9 9 0 0 1 9 9v3"></path><rect x="13" y="58" width="16" height="38" rx="8" fill="#a83031"></rect><rect x="91" y="58" width="16" height="38" rx="8" fill="#96282a"></rect><path fill="url(#g-red)" d="M22 50a32 32 0 0 1 32-32h12a32 32 0 0 1 32 32v46a14 14 0 0 1-14 14H36a14 14 0 0 1-14-14z"></path><path fill="none" stroke="#a83031" stroke-width="3" stroke-linecap="round" d="M38 48q22-9 44 0"></path><rect x="33" y="64" width="54" height="36" rx="10" fill="#d14a45"></rect><path fill="none" stroke="#a83031" stroke-width="3" stroke-linecap="round" d="M42 74h36"></path><path stroke="#f7c9c4" stroke-width="4" stroke-linecap="round" d="M70 74v7"></path><path fill="none" stroke="#f59a90" stroke-width="3.500" stroke-linecap="round" d="M29 52a25 25 0 0 1 14-23"></path></symbol>
+<symbol id="i-stove" viewBox="0 0 120 120"><path fill="none" stroke="#4a5461" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round" d="M22 22h20l12 20M98 22H78L66 42M60 24v18"></path><rect x="44" y="34" width="32" height="9" rx="4.500" fill="url(#g-steel)"></rect><rect x="52" y="42" width="16" height="16" fill="#8d98a5"></rect><path stroke="#4a5461" stroke-width="5" stroke-linecap="round" d="M68 50h18"></path><rect x="84" y="44" width="12" height="12" rx="4" fill="#d9702a"></rect><path fill="url(#g-orange)" d="M26 76a20 20 0 0 1 20-20h28a20 20 0 0 1 20 20v24a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z"></path><path fill="#fff3e4" d="M26 80h68v14H26z"></path><path fill="none" stroke="#ffd0a0" stroke-width="3.500" stroke-linecap="round" d="M34 74a13 13 0 0 1 10-10"></path></symbol>
+<symbol id="i-torch" viewBox="0 0 120 120"><g transform="rotate(-38 60 60)"><rect x="42" y="49" width="74" height="22" rx="7" fill="url(#g-dark)"></rect><path stroke="#1f252d" stroke-width="2.500" d="M88 50v20M95 50v20M102 50v20"></path><rect x="60" y="45" width="17" height="8" rx="4" fill="#ee7a5c"></rect><path fill="url(#g-dark)" d="M14 39h16l16 10v22L30 81H14z"></path><path fill="#ffe08a" d="M14 39v42q-8-3-8-21t8-21z"></path><path stroke="#8c97a5" stroke-width="3" stroke-linecap="round" d="M20 45h9l9 6"></path></g></symbol>
+<symbol id="i-peg" viewBox="0 0 120 120"><g transform="rotate(18 60 60)"><path fill="none" stroke="#a9b3be" stroke-width="10" stroke-linecap="round" d="M59 28V18a9 9 0 0 1 9-9h5a10 10 0 0 1 9 14"></path><path fill="url(#g-steel)" d="M52 24h15l-3 74-4.500 14L55 98z"></path><path fill="#7f8a97" d="M61 26h6l-3 72-4.500 14z"></path><rect x="45" y="27" width="28" height="8" rx="4" fill="#c3cbd4"></rect></g></symbol>
+<symbol id="i-tv" viewBox="0 0 120 120"><path fill="none" stroke="#4a5461" stroke-width="5" stroke-linecap="round" d="M32 88l-6 12M88 88l6 12"></path><rect x="6" y="20" width="108" height="70" rx="7" fill="#262c35"></rect><rect x="11" y="25" width="98" height="59" rx="3" fill="url(#g-screen)"></rect><path fill="#fff" fill-opacity=".13" d="M20 25h30L26 84H11V47z"></path></symbol>
+<symbol id="i-umbrella" viewBox="0 0 120 120"><path fill="none" stroke="#b67a49" stroke-width="6" stroke-linecap="round" d="M60 14v78a11 11 0 0 0 22 0"></path><path stroke="#4a5461" stroke-width="4" stroke-linecap="round" d="M60 8v8"></path><path fill="#1f8f8b" d="M60 14c32 0 52 22 52 50-6-7-16-7-22 0-7-7-23-7-30 0-7-7-23-7-30 0-6-7-16-7-22 0 0-28 20-50 52-50z"></path><path fill="#3fb0a9" d="M60 14C28 14 8 36 8 64c6-7 16-7 22 0 0-22 10-40 30-50z"></path><path fill="#2ca09a" d="M60 14c-20 10-30 28-30 50 7-7 23-7 30 0z"></path><path fill="#167672" d="M60 14c20 10 30 28 30 50 6-7 16-7 22 0 0-28-20-50-52-50z"></path></symbol>
+<symbol id="i-charger" viewBox="0 0 120 120"><path fill="none" stroke="#4a5461" stroke-width="5" stroke-linecap="round" d="M74 58c26 2 30 26 10 30s-34-2-44 14"></path><path stroke="#b4bdc7" stroke-width="7" stroke-linecap="round" d="M26 28H12M26 46H12"></path><rect x="24" y="10" width="54" height="54" rx="13" fill="url(#g-dark)"></rect><path fill="none" stroke="#8c97a5" stroke-width="3.500" stroke-linecap="round" d="M32 28a11 11 0 0 1 9-9"></path><rect x="26" y="96" width="22" height="14" rx="4" fill="url(#g-dark)"></rect><rect x="16" y="99" width="12" height="8" rx="2" fill="#c3cbd4"></rect></symbol>
+<symbol id="i-tape" viewBox="0 0 120 120"><path fill="#fbf6df" d="M70 88h42v13H70z"></path><path stroke="#59636f" stroke-width="2.500" d="M82 89v5M90 89v7M98 89v5"></path><rect x="108" y="84" width="6" height="22" rx="2" fill="#8d98a5"></rect><path fill="url(#g-yellow)" d="M12 52a34 34 0 0 1 34-34h6a34 34 0 0 1 34 34v43a8 8 0 0 1-8 8H24a12 12 0 0 1-12-12z"></path><circle cx="49" cy="58" r="22" fill="#39424e"></circle><circle cx="49" cy="58" r="13" fill="#fff3c9"></circle><path fill="none" stroke="#ffeeb4" stroke-width="3.500" stroke-linecap="round" d="M20 50a26 26 0 0 1 16-23"></path></symbol>
+</defs></svg>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}"><section class="s"><div class="top"><h1 tabindex="-1" data-focus="1">Home</h1></div><div class="sc"><button class="find" style="margin-bottom: 22px" onClick="{{ search }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.200 16.200 20.500 20.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Find something</span></button><div class="tiles"><sc-for list="{{ rooms }}" as="r" hint-placeholder-count="3"><button class="tile" data-drop="{{ r.id }}" data-over="{{ r.over }}" onClick="{{ r.open }}"><span class="{{ r.cls }}"><sc-for list="{{ r.show }}" as="i" hint-placeholder-count="3"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ i.href }}"></use></svg></sc-for></span><b>{{ r.name }}</b></button></sc-for></div></div><sc-if value="{{ noNote }}" hint-placeholder-val="{{ false }}"><button class="fab" onClick="{{ add }}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Add</button></sc-if></section></sc-if><sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}"><section class="s"><div class="top"><button class="ib" onClick="{{ home }}" aria-label="Back to home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><h1 tabindex="-1" data-focus="1">{{ roomName }}</h1></div><div class="sc"><sc-for list="{{ groups }}" as="g" hint-placeholder-count="3"><div class="group"><h2>{{ g.name }}</h2><div class="shelf"><sc-for list="{{ g.items }}" as="i" hint-placeholder-count="3"><button class="{{ i.cls }}" onClick="{{ i.open }}"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ i.href }}"></use></svg><span>{{ i.name }}</span></button></sc-for></div></div></sc-for><sc-if value="{{ noGroups }}" hint-placeholder-val="{{ false }}"><p class="empty">Nothing here yet</p></sc-if></div></section></sc-if><sc-if value="{{ isItem }}" hint-placeholder-val="{{ false }}"><section class="s"><div class="top"><button class="ib" onClick="{{ back }}" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div class="hero"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ it.href }}"></use></svg></div><div class="foot"><h1 tabindex="-1" data-focus="1">{{ it.name }}</h1><p>{{ it.where }}</p><button class="main" onClick="{{ move }}">Move</button><button class="quiet" onClick="{{ remove }}">Remove</button></div></section></sc-if><sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}"><section class="s"><div class="top" style="display: flex; gap: 12px; align-items: center; padding-bottom: 18px"><label class="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.200 16.200 20.500 20.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="sr">Find something</span><input id="find" value="{{ q }}" onChange="{{ setQ }}" placeholder="Find something" autocomplete="off" data-focus="1"></label><button style="font-weight: 600" onClick="{{ home }}">Cancel</button></div><div class="sc"><sc-if value="{{ hasFound }}" hint-placeholder-val="{{ false }}"><div class="list"><sc-for list="{{ found }}" as="i" hint-placeholder-count="3"><button class="row" onClick="{{ i.open }}"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ i.href }}"></use></svg><span><b>{{ i.name }}</b><small>{{ i.where }}</small></span></button></sc-for></div></sc-if><sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p class="empty">No match for that</p></sc-if></div></section></sc-if><sc-if value="{{ isCam }}" hint-placeholder-val="{{ false }}"><section class="s cam"><div class="top"><button class="ib" onClick="{{ home }}" aria-label="Close camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><h1 class="sr" tabindex="-1" data-focus="1">Take a picture of one thing</h1><div class="look"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ seen }}"></use></svg></div><button class="shut" onClick="{{ shoot }}" aria-label="Take the picture"></button></section></sc-if><sc-if value="{{ isCheck }}" hint-placeholder-val="{{ false }}"><section class="s"><div class="top"><button class="ib" onClick="{{ add }}" aria-label="Back to the camera"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></div><div class="hero"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ d.href }}"></use></svg></div><div class="foot"><sc-if value="{{ sure }}" hint-placeholder-val="{{ false }}"><button class="title" onClick="{{ edit }}" aria-label="Change the name"><h1 tabindex="-1" data-focus="1">{{ d.name }}</h1><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-if><sc-if value="{{ unsure }}" hint-placeholder-val="{{ false }}"><h1 tabindex="-1" data-focus="1">What is this?</h1><div class="names"><sc-for list="{{ maybe }}" as="m" hint-placeholder-count="3"><button class="row pick" onClick="{{ m.pick }}"><span>{{ m.name }}</span></button></sc-for><button class="row pick" onClick="{{ edit }}"><span>Something else</span></button></div></sc-if><sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><label class="find"><span class="sr">Name</span><input id="name" value="{{ d.name }}" onChange="{{ setName }}" onKeyDown="{{ enter }}" placeholder="Name" autocomplete="off"></label></sc-if><sc-if value="{{ named }}" hint-placeholder-val="{{ false }}"><button class="main" disabled="{{ blank }}" onClick="{{ toPlace }}">Put away</button></sc-if></div></section></sc-if><sc-if value="{{ isRooms }}" hint-placeholder-val="{{ false }}"><section class="s"><div class="top"><button class="ib" onClick="{{ cancel }}" aria-label="Cancel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><div class="hold"><div style="{{ dragStyle }}" onPointerDown="{{ grab }}"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ d.href }}"></use></svg></div><h1 tabindex="-1" data-focus="1">{{ ask }}</h1></div></div><div class="sc" style="padding-bottom: 24px; padding-top: 4px"><div class="tiles"><sc-for list="{{ rooms }}" as="r" hint-placeholder-count="3"><button class="tile" data-drop="{{ r.id }}" data-over="{{ r.over }}" onClick="{{ r.choose }}"><span class="{{ r.cls }}"><sc-for list="{{ r.show }}" as="i" hint-placeholder-count="3"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ i.href }}"></use></svg></sc-for></span><b>{{ r.name }}</b></button></sc-for></div></div></section></sc-if><sc-if value="{{ isSpots }}" hint-placeholder-val="{{ false }}"><section class="s"><div class="top"><button class="ib" onClick="{{ toPlace }}" aria-label="Back to rooms"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><div class="hold"><div style="{{ dragStyle }}" onPointerDown="{{ grab }}"><svg class="st" viewBox="0 0 120 120" aria-hidden="true"><use href="{{ d.href }}"></use></svg></div><h1 tabindex="-1" data-focus="1">{{ ask }}</h1></div></div><div class="sc" style="padding-bottom: 24px"><div class="list"><sc-for list="{{ spots }}" as="p" hint-placeholder-count="3"><button class="row pick" onClick="{{ p.put }}"><span>{{ p.name }}</span></button></sc-for></div></div></section></sc-if><sc-if value="{{ note }}" hint-placeholder-val="{{ false }}"><div class="note" role="status" tabindex="-1"><span>{{ note }}</span><button onClick="{{ undo }}">Undo</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const FIRST = {};
+const ROOMS = [
+  ['kitchen', 'Kitchen', ['Top drawer', 'Second drawer', 'Cupboard']],
+  ['bedroom', 'Bedroom', ['Wardrobe, top shelf', 'Wardrobe, rail', 'Bedside table']],
+  ['living', 'Living room', ['TV stand', 'Bookshelf']],
+  ['store', 'Storeroom', ['Blue box', 'Shelf', 'Hooks']]
+].map(([id, name, spots]) => ({ id, name, spots: [...spots, 'Somewhere else'] }));
+const START = [
+  ['Blue measuring spoon', 'spoon', 'kitchen', 'Second drawer', 'baking cooking'],
+  ['Corkscrew', 'corkscrew', 'kitchen', 'Second drawer', 'wine bottle opener'],
+  ['White mug', 'mug', 'kitchen', 'Second drawer', 'cup coffee tea'],
+  ['Red backpack', 'backpack', 'bedroom', 'Wardrobe, top shelf', 'bag travel'],
+  ['White mug', 'mug', 'bedroom', 'Bedside table', 'cup coffee tea'],
+  ['Television', 'tv', 'living', 'TV stand', 'tv screen'],
+  ['Camping stove', 'stove', 'store', 'Blue box', 'camping cooking gas'],
+  ['Torch', 'torch', 'store', 'Blue box', 'camping light flashlight'],
+  ['Silver tent peg', 'peg', 'store', 'Blue box', 'camping tent'],
+  ['Silver tent peg', 'peg', 'store', 'Blue box', 'camping tent']
+].map(([name, art, room, spot, tags], n) => ({ id: 'i' + n, name, art, room, spot, tags }));
+// What the pretend camera sees, in turn. The charger is the unsure case.
+const SEEN = [
+  { name: 'Teal umbrella', art: 'umbrella', sure: true, maybe: [], tags: 'rain' },
+  { name: '', art: 'charger', sure: false, maybe: ['Laptop charger', 'Phone charger'], tags: 'cable plug' },
+  { name: 'Tape measure', art: 'tape', sure: true, maybe: [], tags: 'tools measure' }
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'home', items: START, seen: 0, n: 0, draft: null, room: null, q: '', open: null, fresh: null, note: null, before: null, editing: false, drag: null, over: null, back: 'home', ...FIRST };
+    this.was = this.state.screen;
+  }
+  componentDidUpdate() {
+    const s = this.state;
+    if (this.was !== s.screen) {
+      const el = document.querySelector('.note') || document.querySelector('[data-focus]');
+      if (el) el.focus({ preventScroll: true });
+      // Bring the thing just put away clear of the Undo bar.
+      const fresh = document.querySelector('.fresh'), list = document.querySelector('.sc');
+      if (fresh && list) list.scrollTop += Math.max(0, fresh.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom + 100);
+    } else if (s.editing && !this.edited) {
+      const el = document.querySelector('#name');
+      if (el) el.focus();
+    }
+    this.was = s.screen;
+    this.edited = s.editing;
+  }
+  componentWillUnmount() { if (this.stop) this.stop(); }
+  go(screen, more) {
+    this.settled = Date.now() + 400;
+    this.setState({ screen, note: null, fresh: null, editing: false, drag: null, over: null, ...more });
+  }
+  // The second tap of a double tap must not act on the screen that just appeared.
+  guard(x, depth = 0) {
+    if (!x || typeof x !== 'object' || depth > 4) return x;
+    Object.keys(x).forEach((k) => {
+      const f = x[k];
+      if (typeof f !== 'function') this.guard(f, depth + 1);
+      else if (!f.guarded && !['grab', 'setName', 'setQ', 'enter'].includes(k)) {
+        x[k] = (e) => { if (Date.now() >= (this.settled || 0)) f(e); };
+        x[k].guarded = true;
+      }
+    });
+    return x;
+  }
+  put(room, spot) {
+    const { draft, items, n, seen } = this.state;
+    const id = draft.id || 'new' + n;
+    const it = { id, name: draft.name.trim(), art: draft.art, tags: draft.tags || '', room, spot };
+    this.go('room', { room, before: items, items: [...items.filter((x) => x.id !== id), it], n: n + 1, seen: draft.id ? seen : (seen + 1) % SEEN.length, draft: null, fresh: id, back: 'home', note: draft.id ? 'Moved' : 'Put away' });
+  }
+  grab(e) {
+    if (e.button) return;
+    e.preventDefault();
+    const x = e.clientX, y = e.clientY;
+    const under = (ev) => { const el = document.elementFromPoint(ev.clientX, ev.clientY); const t = el && el.closest('[data-drop]'); return t ? t.getAttribute('data-drop') : null; };
+    const move = (ev) => this.setState({ drag: [ev.clientX - x, ev.clientY - y], over: under(ev) });
+    const end = (ev) => {
+      this.stop();
+      const to = ev.type === 'pointerup' && this.state.drag ? under(ev) : null;
+      if (to) this.go('spots', { room: to }); else this.setState({ drag: null, over: null });
+    };
+    this.stop = () => ['pointermove', 'pointerup', 'pointercancel'].forEach((t, i) => window.removeEventListener(t, i ? end : move));
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  }
+  renderVals() {
+    const s = this.state, d = s.draft;
+    const items = s.items.map((i) => ({ ...i, href: '#i-' + i.art, where: ROOMS.find((r) => r.id === i.room).name + ', ' + (i.spot.startsWith('TV') ? i.spot : i.spot.charAt(0).toLowerCase() + i.spot.slice(1)),
+      cls: 'thing' + (i.id === s.fresh ? ' fresh' : ''), open: () => this.go('item', { open: i.id, back: s.screen }) }));
+    const room = ROOMS.find((r) => r.id === s.room);
+    const words = s.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const found = words.length ? items.filter((i) => words.every((w) => (i.name + ' ' + i.tags + ' ' + i.where).toLowerCase().includes(w))) : [...items].sort((a, b) => a.name.localeCompare(b.name));
+    const it = items.find((i) => i.id === s.open);
+    const raw = s.items.find((i) => i.id === s.open);
+    const groups = room ? room.spots.map((name) => ({ name, items: items.filter((i) => i.room === room.id && i.spot === name) })).filter((g) => g.items.length) : [];
+    return this.guard({
+      isHome: s.screen === 'home', isRoom: s.screen === 'room', isItem: s.screen === 'item' && !!it, isSearch: s.screen === 'search', isCam: s.screen === 'cam',
+      isCheck: s.screen === 'check', isRooms: s.screen === 'rooms', isSpots: s.screen === 'spots',
+      note: s.note, noNote: !s.note, undo: () => this.go('home', { items: s.before }),
+      home: () => this.go('home', { q: '', draft: null }), search: () => this.go('search', { q: '' }), back: () => this.go(s.back),
+      rooms: ROOMS.map((r) => { const own = items.filter((i) => i.room === r.id); return { id: r.id, name: r.name, show: own.slice(-4), cls: 'pic' + (own.length === 1 ? ' solo' : own.length ? '' : ' none'), over: String(s.over === r.id),
+        open: () => this.go('room', { room: r.id }), choose: () => this.go('spots', { room: r.id }) }; }),
+      roomName: room ? room.name : '', groups, noGroups: !groups.length,
+      it, move: () => this.go('rooms', { draft: { ...raw, sure: true, maybe: [] } }), remove: () => this.go('home', { items: s.items.filter((i) => i.id !== s.open), before: s.items, note: 'Removed' }),
+      q: s.q, setQ: (e) => this.setState({ q: e.target.value }), found, hasFound: !!found.length, none: !found.length,
+      add: () => this.go('cam', { draft: null }), seen: '#i-' + SEEN[s.seen].art, shoot: () => this.go('check', { draft: { ...SEEN[s.seen] } }),
+      d: d && { ...d, href: '#i-' + d.art }, sure: !!d && d.sure && !s.editing, unsure: !!d && !d.sure && !s.editing, editing: s.editing, named: !!d && (d.sure || s.editing), blank: !d || !d.name.trim(),
+      edit: () => this.setState({ editing: true }), setName: (e) => this.setState({ draft: { ...s.draft, name: e.target.value } }),
+      enter: (e) => { if (e.key === 'Enter' && s.draft.name.trim()) this.go('rooms', {}); },
+      maybe: d ? d.maybe.map((name) => ({ name, pick: () => this.setState({ draft: { ...d, name, sure: true } }) })) : [],
+      toPlace: () => this.go('rooms', { room: null }), cancel: () => (d && d.id ? this.go('item', { open: d.id, back: 'home' }) : this.go('home', { draft: null })),
+      ask: s.screen === 'spots' && room ? 'Where in the ' + room.name.toLowerCase() + '?' : 'Which room?',
+      spots: room ? room.spots.map((name) => ({ name, put: () => this.put(room.id, name) })) : [],
+      grab: (e) => this.grab(e),
+      dragStyle: s.drag ? 'transform: translate(' + s.drag[0] + 'px, ' + s.drag[1] + 'px) scale(1.1); pointer-events: none; position: relative; z-index: 9' : s.screen === 'rooms' ? 'touch-action: none; cursor: grab' : 'pointer-events: none'
+    });
+  }
+}
+</script>
+</body>
+</html>

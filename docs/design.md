@@ -32,7 +32,9 @@ This list is a starting point, not a mandated navigation structure. Combine step
 
 ## Visual identity
 
-The approved direction is **Sticker album** (see `docs/mockups/`):
+**Under revision:** the owner found this look messy and too busy on 2026-12-31. A simpler redesign awaits approval; see `docs/decisions.md`. Do not build new screens from the rules below.
+
+The approved direction was **Sticker album** (see `docs/mockups/`):
 
 - Every item is a die-cut sticker: a flat drawing with a white outline and a small shadow, slightly tilted. Things come first; the home is a wall of stickers grouped by room.
 - Each room owns one flat colour, used wherever that room appears: Kitchen `#ffd52e`, Bedroom `#ff8f68`, Living room `#7fd6c2`, Storeroom `#aebcff`. The room's name is always written too, so colour never carries meaning alone.

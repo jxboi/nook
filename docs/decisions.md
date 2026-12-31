@@ -25,3 +25,8 @@
 - The Rubik font and all drawings are served by the app itself, so it makes no outside requests.
 - Recognition sits behind a small `Reader` interface. Only the fake reader exists.
 - New items wait under "Not put away yet" until `place-item` is built.
+
+## 2026-12-31 — first look rejected as too busy
+
+- After using the mockups, the owner said the designs are messy, have too many things happening, and are not simple or polished enough: graphics, rooms, menus and search, not only the actions.
+- Building is paused. A simpler redesign, `docs/mockups/play/calm.dc.html`, is proposed and **not yet approved**. Do not extend the Sticker album look meanwhile. The rules and reader code already built do not depend on the look.

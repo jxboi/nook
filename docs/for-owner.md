@@ -2,7 +2,7 @@
 
 ## Current state
 
-Project foundation prepared. Adding one item works in the app with sample data, a pretend camera and a scripted reader. You chose the Sticker album direction; its approved screens are in `docs/mockups/approved/`. The build gate is GO for the first slice. Nothing is marked passing unless `features.json` says so.
+Project foundation prepared. Adding one item works in the app with sample data, a pretend camera and a scripted reader. You chose the Sticker album direction; its approved screens are in `docs/mockups/approved/`. You then found that look messy, too busy and not polished, so building is paused while you look at a simpler redesign (`docs/mockups/play/calm.dc.html`). It has not been approved or independently verified. The build gate is GO for the first slice, but no screen should be built in the old look. Nothing is marked passing unless `features.json` says so.
 
 ## Open decisions
 
