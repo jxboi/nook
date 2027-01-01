@@ -7,7 +7,7 @@ export const tap = async (page: Page, name: string) => {
   await settle(page);
 };
 export const photograph = async (page: Page) => {
-  await tap(page, 'Add');
+  await tap(page, 'Add item');
   await tap(page, 'Take the picture');
 };
 /** From the home screen to "Which room?", holding the teal umbrella. */
@@ -16,7 +16,7 @@ export const holdUmbrella = async (page: Page) => {
   await photograph(page);
   await expect(page.getByRole('heading', { name: 'Teal umbrella' })).toBeVisible();
   await settle(page);
-  await tap(page, 'Put away');
+  await tap(page, 'Choose a room');
 };
 /** The kitchen cupboard starts empty, so it holds only what a test puts there. */
 export const inCupboard = (page: Page) => page.getByRole('region', { name: 'Cupboard' }).getByRole('listitem');

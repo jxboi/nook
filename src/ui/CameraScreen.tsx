@@ -20,16 +20,21 @@ interface Props {
 export function CameraScreen({ drawing, looking, problem, onShoot, onClose }: Props) {
   const heading = useFocusOnShow<HTMLHeadingElement>();
   return (
-    <main className="screen camera">
+    <main className="screen camera recognition" data-item={drawing} data-looking={looking}>
       <h1 className="visually-hidden" tabIndex={-1} ref={heading}>Point at one thing</h1>
       <button className="round" onClick={onClose} aria-label="Close camera">
         <Icon name="close" />
       </button>
-      <div className="view">{drawing && <Sticker drawing={drawing} />}</div>
+      <div className="view">
+        <div className="subject">
+          {drawing && <Sticker drawing={drawing} />}
+          {looking && <span className="scan-ring" aria-hidden="true" />}
+        </div>
+      </div>
       <p className={looking || problem ? 'view-message' : 'visually-hidden'} role="status">
-        {looking ? 'Looking' : problem && problems[problem]}
+        {looking ? 'Identifying item…' : problem && problems[problem]}
       </p>
-      <button className="shutter" onClick={onShoot} aria-disabled={looking} aria-label="Take the picture" />
+      <button className="shutter" onClick={onShoot} hidden={looking} aria-label="Take the picture" />
     </main>
   );
 }

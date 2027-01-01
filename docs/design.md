@@ -32,11 +32,13 @@ This list is a starting point, not a mandated navigation structure. Combine step
 
 ## Visual identity
 
-The current look is the simpler second round (`docs/mockups/play/calm.dc.html`, pictures in `docs/mockups/current/`):
+The [approved Home design](nook-home-character-design.md) uses a search row, muted room colors, system type and a dark Add item button. Other screens retain their existing controls and white sticker edges.
+
+The original look is the simpler second round (`docs/mockups/play/calm.dc.html`, pictures in `docs/mockups/current/`):
 
 - A plain light page `#f1f2f4`, white cards, ink `#1a1d21`, softer text `#666c75`. Blue `#2f5fd0` is the only accent and marks the main action. The items supply the rest of the colour. The typeface is Figtree.
 - Items are redrawn in one style: soft shading, a thin white cut edge and a small shadow, always upright and never tilted.
-- Home is a search bar, one card per room showing up to four things, and Add. Room, place and item detail appears only when opened.
+- Home is a search bar, one card per room showing up to four things, and Add item. For three items only, Home shows the newest large on the left and stacks the other two on the right. Room, place and item detail appears only when opened.
 - Search is a plain list: picture, name, where it is.
 - Putting away is two short steps, room then spot. Tap or drag to a room.
 - One question or action per screen, and no helper text a person can do without.
@@ -69,3 +71,7 @@ Present what it recognises first. Let the person update a name or count, skip an
 - 2026-12-31: Sticker album (coloured room bands, tilted stickers, one long list of places). The owner found it messy, with too many things happening, and not simple or polished enough.
 
 Record rejected visual ideas and the reason after each owner review. Do not bring them back unless asked.
+
+## Recognition transition
+
+After capture, fade the camera into warm ivory with a soft glow keyed to the demo drawing. Use teal for the umbrella, slate blue for the charger, amber for the tape measure and neutral gray for an unknown scene. Keep the object visible, show “Identifying item…” and rotate a fine ring only while the reader is pending. Reduced motion keeps the ring static. Carry the glow into review. The “Choose a room” button opens the room picker and requires a nonblank item name. Keep the camera retry path for empty or failed readings.

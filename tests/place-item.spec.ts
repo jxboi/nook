@@ -68,7 +68,7 @@ test('drags the item to a room, and a missed drop does nothing', async ({ page }
 
 test('a double tap on Something else keeps focus in the name box', async ({ page }) => {
   await page.goto('/?scene=charger');
-  await tap(page, 'Add');
+  await tap(page, 'Add item');
   await tap(page, 'Take the picture');
   const other = page.getByRole('button', { name: 'Something else' });
   await expect(other).toBeVisible();

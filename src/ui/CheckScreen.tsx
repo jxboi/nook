@@ -28,7 +28,7 @@ export function CheckScreen({ candidate, name, editing, onEdit, onName, onBack, 
   }, [editing, asking, heading]);
 
   return (
-    <main className="screen check">
+    <main className="screen check recognition" data-item={candidate.drawing}>
       <header>
         <button className="round" onClick={onBack} aria-label="Back to camera">
           <Icon name="back" />
@@ -67,7 +67,7 @@ export function CheckScreen({ candidate, name, editing, onEdit, onName, onBack, 
             <button type="button" onClick={onEdit}>Something else</button>
           </div>
         ) : (
-          <button type="submit" className="main" disabled={blank}>Put away</button>
+          <button type="submit" className="main" disabled={blank}>Choose a room</button>
         )}
       </form>
     </main>
