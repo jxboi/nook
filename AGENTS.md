@@ -36,3 +36,7 @@ Use scout and test-runner for read-only search and tests; they report, never imp
 ## Guardrails
 
 Use invented demo data; do not commit private photos, home locations, secrets or real catalogue contents. No API spending, new external accounts, real media upload, deployment or publication without owner authorization. Unknown recognition facts stay unknown; user confirms mutations. No video is retained by default. Do not silently claim tests ran or features pass.
+
+## Pull request evidence
+
+For every UI change, embed screenshots or a short demo video in the PR description. Show before and after when useful, use fictional data, identify the device or browser size, and verify that reviewers can see the media on GitHub.
