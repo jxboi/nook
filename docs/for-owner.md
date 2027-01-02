@@ -10,7 +10,7 @@ The whole loop works in the app with sample data, a pretend camera and a scripte
 
 - Compare one-item and live scan on actual use; choose default after evidence.
 - Decide whether to retain an item thumbnail, with clear privacy controls. No raw video retention.
-- Choose hosting, recognition provider and budget when needed. No key or paid request is needed for the fake reader.
+- Choose recognition provider, its server hosting and budget when needed (the sample app itself is set up for GitHub Pages). No key or paid request is needed for the fake reader.
 - Future household membership and sharing details are parked.
 
 ## Verification gaps
