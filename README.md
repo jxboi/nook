@@ -20,3 +20,7 @@ npm run test:e2e    # the real app at 390x844 and 320x568
 Add `?reader=slow` or `?reader=fail` to the address to see a slow or failed recognition, or `?scene=charger` (unsure), `?scene=tape` or `?scene=empty` to change what the pretend camera sees first.
 
 No real household photos, secrets or paid APIs are needed to run or test it.
+
+## Published copy
+
+Once the Pages source in the repository settings is set to GitHub Actions, every change to `main` is tested, built and published at https://jxboi.github.io/nook/ by `.github/workflows/pages.yml`. Anyone with the address can open it. It holds only the sample home; whatever someone adds stays in their own browser.

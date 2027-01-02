@@ -45,3 +45,8 @@
 
 - After Remove, the app stays in the room or search the item was opened from, with Undo. The mockup went Home, where the Undo bar would hide Add.
 - Items are kept in the browser's local storage for this slice. The long-term store is still open; see `docs/backend.md`.
+
+## 2027-01-02 — hosting the sample app
+
+- The owner asked to publish the app to GitHub. Read as GitHub Pages, which is free for this public repository. It is live only once the owner turns Pages on and the publishing workflow is merged.
+- Only the built app is published, with sample data, the pretend camera and no server. Items stay in each browser, so nothing is shared between devices. Real recognition needs a server and a separate decision.
